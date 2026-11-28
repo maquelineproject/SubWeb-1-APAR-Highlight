@@ -1,0 +1,4111 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#FFFFFF" name="theme-color"/>
+<meta content="Media Edukasi Interaktif 3D APAR.EDU: Simulasi P.A.S.S., Pengertian APAR, Inspektor 3D Bagian Tabung, Cara Kerja Segitiga Api, Klasifikasi Kebakaran A-D, dan Panduan Keselamatan." name="description"/>
+<title>APAR.EDU — Panduan Interaktif 3D &amp; Edukasi Keselamatan APAR</title>
+<!-- Google Fonts: Inter (Heading) & Roboto (Body / UI) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Roboto', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              red: '#E30613',
+              redHover: '#C20510',
+              redSoft: '#FDECEC',
+              navy: '#0F2A44',
+              navyMid: '#326BA1',
+              navyDark: '#003D68',
+              navyTint: '#EDF3F9',
+              navyBorder: '#C9D9E8',
+              sky: '#8FBCE6',
+              ink: '#23252D',
+              body: '#3D4E5F',
+              muted: '#4A4D55',
+              faint: '#666666',
+              hairline: '#DCE3EA',
+              canvas: '#FFFFFF',
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 16px rgba(15, 42, 68, 0.05)',
+            'card-hover': '0 10px 24px rgba(15, 42, 68, 0.09)',
+            'elevated': '0 12px 28px rgba(13, 25, 38, 0.12)',
+            'nav': '0 2px 14px rgba(13, 25, 38, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Three.js r128 & OrbitControls -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<style>
+    /* ==========================================================================
+       DESIGN SYSTEM: CLEAN INSTITUTIONAL CLARITY (NO GLOWING BOXES)
+       ========================================================================== */
+    :root {
+      --primary: #E30613;
+      --navy: #0F2A44;
+      --ink: #23252D;
+      --body: #3D4E5F;
+      --hairline: #DCE3EA;
+      --canvas: #FFFFFF;
+      --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 76px;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--body);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #0F2A44;
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       CARD & SURFACE SYSTEM (Crisp Borders, Zero Colored Glow)
+       ========================================================================== */
+    .edu-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE3EA;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 42, 68, 0.045);
+      transition: transform 0.3s var(--ease-natural), border-color 0.3s var(--ease-natural);
+    }
+
+    .edu-card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: #B6C9DC;
+    }
+
+    .edu-subcard {
+      background: #F8FAFC;
+      border: 1px solid #DCE3EA;
+      border-radius: 12px;
+      transition: background-color 0.25s var(--ease-natural), border-color 0.25s var(--ease-natural);
+    }
+
+    .edu-subcard:hover {
+      background: #F1F6FB;
+      border-color: #C3D4E4;
+    }
+
+    /* Clean solid text boxes without any glow or halo */
+    .clean-textbox {
+      background: #FFFFFF;
+      border: 1px solid #D5DEE7;
+      border-radius: 12px;
+    }
+
+    .clean-textbox-accent {
+      background: #F8FAFC;
+      border: 1px solid #D5DEE7;
+      border-left: 4px solid #0F2A44;
+      border-radius: 12px;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL & STAGGER ANIMATIONS
+       ========================================================================== */
+    .reveal-block {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.65s var(--ease-natural), transform 0.7s var(--ease-natural);
+      will-change: opacity, transform;
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-media {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.985);
+      transition: opacity 0.7s var(--ease-natural), transform 0.75s var(--ease-natural);
+      will-change: opacity, transform;
+    }
+
+    .reveal-media.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .stagger-grid.is-visible .stagger-item:nth-child(1) { transition-delay: 0.03s; }
+    .stagger-grid.is-visible .stagger-item:nth-child(2) { transition-delay: 0.09s; }
+    .stagger-grid.is-visible .stagger-item:nth-child(3) { transition-delay: 0.15s; }
+    .stagger-grid.is-visible .stagger-item:nth-child(4) { transition-delay: 0.21s; }
+    .stagger-grid.is-visible .stagger-item:nth-child(5) { transition-delay: 0.27s; }
+    .stagger-grid.is-visible .stagger-item:nth-child(6) { transition-delay: 0.33s; }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition:
+        opacity 0.6s var(--ease-natural),
+        transform 0.65s var(--ease-natural),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .stagger-grid.is-visible .stagger-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes fadeScaleIn {
+      0% { opacity: 0; transform: scale(0.99); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .pass-fade-copy {
+      animation: fadeSlideUp 0.45s var(--ease-natural) forwards;
+    }
+
+    .pass-fade-media {
+      animation: fadeScaleIn 0.5s var(--ease-natural) forwards;
+    }
+
+    /* ==========================================================================
+       HERO 3D SIMULATION STUDIO (PRESERVED LAYOUT, PROPORTIONAL MOBILE SIZING)
+       ========================================================================== */
+    .sim-card {
+      display: grid;
+      gap: 16px;
+      padding: clamp(14px, 2.2vw, 26px);
+      border-radius: 18px;
+      border: 1px solid #DCE3EA;
+      background: #FFFFFF;
+      box-shadow: 0 6px 22px rgba(15, 42, 68, 0.05);
+    }
+
+    .sim-topline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #DCE3EA;
+    }
+
+    .sim-topline-main { min-width: 0; }
+
+    .sim-kicker, .sim-section-eyebrow {
+      display: block;
+      color: #526477;
+      font: 700 10.5px/1.35 'Roboto', sans-serif;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .sim-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sim-status-badge, .sim-stage-tag {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font: 700 12px/1.25 'Roboto', sans-serif;
+    }
+
+    .sim-status-badge {
+      color: #B42318;
+      background: #FFF1F0;
+      border: 1px solid #F5C7C4;
+    }
+
+    .sim-status-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: #E30613;
+    }
+
+    .sim-status-badge.sim-status-success {
+      color: #166534;
+      background: #ECFDF3;
+      border-color: #B7E4C7;
+    }
+
+    .sim-status-dot.sim-status-dot-success {
+      background: #15803D;
+    }
+
+    .sim-stage-tag {
+      color: #0F2A44;
+      background: #EDF3F9;
+      border: 1px solid #C9D9E8;
+    }
+
+    .sim-topline-note {
+      margin: 0;
+      max-width: 340px;
+      color: #526477;
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    .sim-stage-frame {
+      position: relative;
+      height: clamp(300px, 44vw, 520px);
+      min-height: 300px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid #D5DFE9;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #E8EFF6 0%, #F4F7FA 58%, #E3E9F0 100%);
+    }
+
+    #apar3dViewport, #anatomy3dViewport {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    #apar3dViewport:active, #anatomy3dViewport:active {
+      cursor: grabbing;
+    }
+
+    #apar3dCanvas, #anatomy3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+    }
+
+    .sim-stage-label {
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      padding: 7px 11px;
+      color: #31465C;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #D2DCE6;
+      border-radius: 8px;
+      font: 700 10px/1.2 'Roboto', sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .sim-stage-label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E30613;
+    }
+
+    .sim-stage-label-divider {
+      height: 12px;
+      width: 1px;
+      background: #CBD5DF;
+    }
+
+    .sim-extinguished-banner {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 24px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      color: #166534;
+      background: #FFFFFF;
+      border: 1px solid #B7E4C7;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .sim-extinguished-check {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #FFFFFF;
+      background: #15803D;
+    }
+
+    .sim-camera-dock {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid #DCE3EA;
+      border-radius: 12px;
+      background: #F8FAFC;
+    }
+
+    .sim-camera-copy { min-width: 0; }
+
+    .sim-camera-copy strong {
+      display: block;
+      margin-top: 3px;
+      color: #23252D;
+      font: 700 13.5px/1.35 'Inter', sans-serif;
+    }
+
+    .sim-camera-copy p {
+      margin: 3px 0 0;
+      color: #526477;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .sim-camera-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sim-camera-btn {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border: 1px solid #C9D4DF;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #173B5A;
+      font: 700 12px/1.2 'Roboto', sans-serif;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sim-camera-btn:hover {
+      background: #EDF3F9;
+      border-color: #9FB6CA;
+    }
+
+    .sim-zoom-btn {
+      width: 38px;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    .sim-reset-view-btn {
+      background: #0F2A44;
+      color: #FFFFFF;
+      border-color: #0F2A44;
+    }
+
+    .sim-reset-view-btn:hover {
+      background: #003D68;
+      border-color: #003D68;
+    }
+
+    .sim-xray-btn[aria-pressed="true"] {
+      background: #0F2A44;
+      color: #FFFFFF;
+      border-color: #0F2A44;
+    }
+
+    .sim-command-panel {
+      display: grid;
+      grid-template-columns: minmax(210px, 0.9fr) minmax(0, 1.4fr);
+      gap: 16px;
+      align-items: center;
+      padding: 15px 16px;
+      border: 1px solid #D5DEE7;
+      border-left: 4px solid #E30613;
+      border-radius: 12px;
+      background: #F8FAFC;
+    }
+
+    .sim-command-copy h3 {
+      margin: 4px 0 0;
+      color: #23252D;
+      font: 700 16.5px/1.25 'Inter', sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .sim-command-copy p {
+      margin: 5px 0 0;
+      max-width: 360px;
+      color: #526477;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .sim-action-grid {
+      display: grid;
+      grid-template-columns: minmax(150px, 1.35fr) repeat(3, minmax(84px, 0.75fr));
+      gap: 7px;
+    }
+
+    .sim-action-btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid #C9D4DF;
+      border-radius: 8px;
+      color: #173B5A;
+      background: #FFFFFF;
+      font: 700 12.5px/1.25 'Roboto', sans-serif;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sim-action-btn:hover:not(:disabled) {
+      border-color: #9FB6CA;
+      background: #F4F8FC;
+    }
+
+    .sim-action-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+    }
+
+    .sim-action-primary {
+      color: #FFFFFF;
+      background: #E30613;
+      border-color: #E30613;
+    }
+
+    .sim-action-primary:hover:not(:disabled) {
+      color: #FFFFFF;
+      background: #C20510;
+      border-color: #C20510;
+    }
+
+    .sim-action-secondary {
+      background: #FFFFFF;
+      color: #0F2A44;
+    }
+
+    .sim-action-quiet {
+      background: #E7EDF3;
+      color: #334B62;
+      border-color: #D2DCE6;
+    }
+
+    .sim-learning-panel {
+      display: grid;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid #C9D9E8;
+      border-radius: 12px;
+      background: #F4F7FB;
+    }
+
+    .sim-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .sim-progress-head strong {
+      display: block;
+      margin-top: 3px;
+      color: #23252D;
+      font: 700 15px/1.25 'Inter', sans-serif;
+    }
+
+    .sim-progress-value {
+      color: #173B5A;
+      font: 700 11.5px/1.4 'Roboto', sans-serif;
+      text-align: right;
+    }
+
+    .sim-progress-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #DCE5ED;
+    }
+
+    .sim-progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: #E30613;
+      transition: width 0.2s linear;
+    }
+
+    .sim-step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sim-step-pill {
+      min-width: 0;
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 10px 11px;
+      text-align: left;
+      border: 1px solid #D5DEE7;
+      border-radius: 9px;
+      color: #23252D;
+      background: #FFFFFF;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .sim-step-pill:hover {
+      border-color: #9FB6CA;
+    }
+
+    .sim-step-pill strong {
+      display: block;
+      font: 700 12px/1.35 'Roboto', sans-serif;
+    }
+
+    .sim-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sim-step-code {
+      color: #E30613;
+      font: 700 10px/1.25 'Roboto', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .sim-step-state {
+      color: #6B7888;
+      font: 500 10px/1.25 'Roboto', sans-serif;
+      white-space: nowrap;
+    }
+
+    /* Clean Non-Glowing Live Explanation Box */
+    .sim-live-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid #D5DEE7;
+      border-left: 3px solid #0F2A44;
+      border-radius: 9px;
+      background: #FFFFFF;
+    }
+
+    .sim-live-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #FFFFFF;
+      background: #0F2A44;
+      font: 700 12px/1 'Roboto', sans-serif;
+      margin-top: 1px;
+    }
+
+    .sim-live-card strong {
+      display: block;
+      color: #23252D;
+      font: 700 13px/1.4 'Roboto', sans-serif;
+    }
+
+    .sim-live-card p {
+      margin: 3px 0 0;
+      color: #4A5A6B;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       3D ANATOMY EXPLORER CALLOUT PINS (CRISP SOLID BADGES, NO GLOW)
+       ========================================================================== */
+    .anatomy-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font: 700 11px/1.1 'Roboto', sans-serif;
+      background: #FFFFFF;
+      color: #0F2A44;
+      border: 1.5px solid #0F2A44;
+      cursor: pointer;
+      white-space: nowrap;
+      z-index: 5;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .anatomy-pin:hover {
+      background: #EDF3F9;
+    }
+
+    .anatomy-pin.is-active {
+      background: #E30613;
+      color: #FFFFFF;
+      border-color: #E30613;
+      transform: translate(-50%, -50%) scale(1.06);
+      z-index: 6;
+    }
+
+    .anatomy-pin-num {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0F2A44;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+    }
+
+    .anatomy-pin.is-active .anatomy-pin-num {
+      background: #FFFFFF;
+      color: #E30613;
+    }
+
+    /* Subtle architectural grid untuk diagram Segitiga Api */
+    .diagram-surface {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(15, 42, 68, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 42, 68, 0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* P.A.S.S. Guide Tabs */
+    #panduan-pass [role="tablist"] {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    #panduan-pass .pass-guide-tab {
+      min-width: 0;
+      min-height: 40px;
+      height: auto;
+      padding: 8px 10px;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE-FIRST PROPORTIONAL TUNING)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .sim-topline {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .sim-topline-note {
+        max-width: none;
+        text-align: left;
+      }
+      .sim-command-panel {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .sim-action-grid {
+        grid-template-columns: minmax(140px, 1.3fr) repeat(3, minmax(76px, 0.7fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      #panduan-pass [role="tablist"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #panduan-pass .pass-guide-tab {
+        font-size: 12px;
+      }
+      .sim-card {
+        gap: 12px;
+        padding: 12px;
+        border-radius: 14px;
+      }
+      .sim-topline {
+        padding-bottom: 10px;
+      }
+      .sim-kicker {
+        font-size: 9.5px;
+      }
+      .sim-status-row {
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .sim-status-badge, .sim-stage-tag {
+        min-height: 28px;
+        padding: 4px 8px;
+        font-size: 10.5px;
+      }
+      .sim-stage-frame {
+        height: 290px;
+        min-height: 290px;
+        border-radius: 11px;
+      }
+      .sim-stage-label {
+        top: 8px;
+        left: 8px;
+        gap: 5px;
+        padding: 5px 8px;
+        font-size: 8.5px;
+      }
+      .sim-extinguished-banner {
+        top: auto;
+        bottom: 8px;
+        width: calc(100% - 16px);
+        max-width: none;
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+      .sim-camera-dock {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 11px;
+      }
+      .sim-camera-copy strong {
+        font-size: 12.5px;
+      }
+      .sim-camera-copy p {
+        font-size: 11.5px;
+      }
+      .sim-camera-actions {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .sim-camera-btn {
+        min-width: 0;
+        min-height: 36px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+      .sim-xray-btn { grid-column: span 2; }
+      .sim-reset-view-btn { grid-column: span 2; }
+      .sim-zoom-btn { width: auto; font-size: 17px; }
+      .sim-command-panel {
+        gap: 10px;
+        padding: 12px;
+        border-left-width: 3px;
+      }
+      .sim-command-copy h3 {
+        font-size: 15px;
+      }
+      .sim-command-copy p {
+        font-size: 11.5px;
+      }
+      .sim-action-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .sim-action-btn {
+        min-width: 0;
+        min-height: 40px;
+        padding: 0 6px;
+        gap: 5px;
+        font-size: 11px;
+      }
+      .sim-action-primary {
+        grid-column: 1 / -1;
+        min-height: 42px;
+        font-size: 12.5px;
+      }
+      .sim-learning-panel {
+        gap: 10px;
+        padding: 11px;
+      }
+      .sim-progress-head strong {
+        font-size: 13.5px;
+      }
+      .sim-progress-value {
+        max-width: 48%;
+        font-size: 10.5px;
+      }
+      .sim-step-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .sim-step-pill {
+        min-height: 62px;
+        padding: 8px 9px;
+        gap: 5px;
+      }
+      .sim-step-pill strong {
+        font-size: 11.5px;
+      }
+      .sim-step-code, .sim-step-state {
+        font-size: 9.5px;
+      }
+      .sim-live-card {
+        padding: 10px 11px;
+        gap: 8px;
+      }
+      .sim-live-card strong {
+        font-size: 12px;
+      }
+      .sim-live-card p {
+        font-size: 11.5px;
+      }
+      .anatomy-pin {
+        padding: 3px 7px;
+        font-size: 10px;
+      }
+      .anatomy-pin-num {
+        width: 14px;
+        height: 14px;
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-block,
+      .reveal-media,
+      .stagger-item,
+      .pass-fade-copy,
+      .pass-fade-media,
+      .sim-card *,
+      .edu-card,
+      .edu-subcard {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+
+    /* ======================================================================
+       FINAL POLISH — APAR.EDU
+       Layout and surface refinements only; existing sections and interactions
+       remain in place.
+       ====================================================================== */
+    :root {
+      --canvas: #F4F7FA;
+      --hairline: #E2E8EF;
+      --surface: rgba(255,255,255,.88);
+    }
+
+    body {
+      background-color: #F4F7FA;
+      background-image:
+        radial-gradient(ellipse at 7% 8%, rgba(174,197,220,.24) 0%, rgba(174,197,220,0) 34%),
+        radial-gradient(ellipse at 94% 31%, rgba(217,226,237,.32) 0%, rgba(217,226,237,0) 30%),
+        linear-gradient(180deg, #F7F9FC 0%, #F3F6F9 48%, #F7F9FB 100%);
+      background-attachment: fixed;
+    }
+
+    #top {
+      background:
+        radial-gradient(ellipse at 78% 5%, rgba(194,211,229,.36), transparent 37%),
+        linear-gradient(180deg, rgba(232,239,247,.82) 0%, rgba(247,249,252,.74) 48%, rgba(244,247,250,.2) 100%) !important;
+    }
+
+    main > section {
+      position: relative;
+      padding-block: clamp(34px, 4.4vw, 56px) !important;
+      border-color: rgba(206,217,228,.72) !important;
+    }
+
+    #pengertian-fungsi,
+    #cara-kerja,
+    #panduan-pass {
+      background: rgba(255,255,255,.38) !important;
+    }
+
+    #bagian-apar,
+    #jenis-kebakaran,
+    #keselamatan-darurat {
+      background:
+        radial-gradient(ellipse at 88% 12%, rgba(211,224,238,.42), transparent 42%),
+        linear-gradient(145deg, rgba(232,239,247,.72), rgba(245,248,251,.84)) !important;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid rgba(214,224,234,.82);
+      border-radius: 17px;
+      box-shadow: 0 7px 22px rgba(15,42,68,.045);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .edu-card-interactive:hover {
+      box-shadow: 0 10px 26px rgba(15,42,68,.065);
+    }
+
+    .edu-subcard {
+      background: rgba(244,247,250,.82);
+      border-color: rgba(221,229,237,.9);
+      border-radius: 11px;
+      box-shadow: none;
+    }
+
+    .edu-subcard:hover {
+      background: rgba(237,243,248,.92);
+      border-color: #D2DDE8;
+    }
+
+    .clean-textbox,
+    .clean-textbox-accent {
+      background: rgba(244,247,250,.82);
+      border: 1px solid rgba(220,228,236,.88);
+      border-radius: 10px;
+      box-shadow: none;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .clean-textbox-accent {
+      border-left: 3px solid #71859A;
+    }
+
+    /* Reduce decorative color variation while preserving meaningful alerts. */
+    .ana-part-btn > span:first-child {
+      color: #64748B !important;
+    }
+
+    .ana-part-btn {
+      border-color: #DCE4EC !important;
+      background: rgba(255,255,255,.78) !important;
+      border-radius: 9px !important;
+    }
+
+    .ana-part-btn.border-brand-red,
+    .ana-part-btn[aria-selected="true"] {
+      border-color: #B94B50 !important;
+      background: #F8EEEE !important;
+    }
+
+    .sim-card {
+      background: rgba(255,255,255,.92);
+      border-color: rgba(211,222,233,.94);
+      box-shadow: 0 10px 30px rgba(15,42,68,.055);
+    }
+
+    .sim-learning-panel {
+      background: rgba(239,244,249,.9);
+      border-color: #DCE5ED;
+    }
+
+    .sim-live-card {
+      background: rgba(255,255,255,.82);
+    }
+
+    .sim-stage-frame {
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.92), transparent 55%),
+        linear-gradient(180deg, #E2EAF2 0%, #F1F5F8 60%, #E1E8EF 100%);
+    }
+
+    /* Smaller repeated section labels keep the content hierarchy focused. */
+    main h2 {
+      font-size: clamp(20px, 2.8vw, 36px) !important;
+      letter-spacing: -.028em !important;
+    }
+
+    main h3 {
+      letter-spacing: -.018em;
+    }
+
+    main p {
+      text-wrap: pretty;
+    }
+
+    #top h1 {
+      font-size: clamp(24px, 4.25vw, 48px) !important;
+      line-height: 1.12 !important;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      main > section {
+        padding-block: 28px !important;
+      }
+
+      .edu-card {
+        padding: 13px !important;
+        border-radius: 14px;
+        box-shadow: 0 5px 16px rgba(15,42,68,.04);
+      }
+
+      .edu-subcard {
+        padding: 11px !important;
+      }
+
+      .clean-textbox,
+      .clean-textbox-accent {
+        padding: 11px !important;
+      }
+
+      .sim-card {
+        padding: 11px;
+        gap: 10px;
+        border-radius: 14px;
+      }
+
+      .sim-stage-frame {
+        height: 268px;
+        min-height: 268px;
+      }
+
+      .sim-camera-dock,
+      .sim-command-panel,
+      .sim-learning-panel {
+        border-radius: 10px;
+      }
+
+      .sim-step-pill {
+        border-radius: 8px;
+      }
+
+      .anatomy-pin {
+        padding: 3px 6px;
+        font-size: 9.5px;
+      }
+
+      #bagian-apar .edu-card {
+        gap: 12px;
+      }
+
+      #bagian-apar .relative.h-\[320px\] {
+        height: 285px;
+      }
+
+      #keselamatan-darurat .edu-card {
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      main > section {
+        padding-block: 36px !important;
+      }
+
+      .edu-card {
+        padding: 19px !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { background-attachment: scroll; }
+    }
+
+  </style>
+</head>
+<body class="bg-brand-canvas text-brand-body selection:bg-brand-red selection:text-white">
+<!-- ========================================================================
+       STICKY NAVBAR (Logo, Navigasi Utama + Mobile Drawer, Tombol Layar Penuh)
+       ======================================================================== -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-hairline shadow-nav">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 h-[62px] sm:h-[70px] flex items-center justify-between gap-3">
+<!-- Brand Identity -->
+<a class="flex items-center gap-2.5 sm:gap-3 no-underline group shrink-0" href="#top">
+<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] sm:rounded-[12px] bg-brand-red text-white grid place-items-center transition-transform duration-300 group-hover:scale-105">
+<svg aria-hidden="true" fill="none" height="19" viewbox="0 0 24 24" width="19">
+<path d="M9 4h6M12 4v3M8 7h8l1 3v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l1-3Z" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 6c2.5 0 4 1.5 4 4v3" stroke="white" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</span>
+<div>
+<span class="font-display font-extrabold text-[18px] sm:text-[20px] tracking-[-0.03em] leading-none text-brand-ink block">
+            APAR<span class="text-brand-red">.EDU</span>
+</span>
+<span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.03em] text-brand-muted block mt-0.5">
+            Edukasi Keselamatan Kebakaran
+          </span>
+</div>
+</a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-brand-ink">
+<a class="py-2 hover:text-brand-red transition-colors" href="#simulasi-3d">Simulasi 3D</a>
+<a class="py-2 hover:text-brand-red transition-colors" href="#pengertian-fungsi">Pengertian</a>
+<a class="py-2 hover:text-brand-red transition-colors" href="#bagian-apar">Komponen 3D</a>
+<a class="py-2 hover:text-brand-red transition-colors" href="#cara-kerja">Segitiga Api</a>
+<a class="py-2 hover:text-brand-red transition-colors" href="#jenis-kebakaran">Jenis Api</a>
+<a class="py-2 hover:text-brand-red transition-colors" href="#panduan-pass">Metode P.A.S.S.</a>
+<a class="py-2 hover:text-brand-red transition-colors" href="#keselamatan-darurat">Darurat</a>
+</nav>
+<!-- Right Controls: Layar Penuh + Mobile Menu Toggle -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-navyTint hover:bg-brand-navyBorder/60 border border-brand-navyBorder text-brand-navy px-3.5 h-[36px] sm:h-[40px] text-[12.5px] sm:text-[13.5px] font-bold transition-all" id="fullscreenBtn" title="Tampilkan dalam mode layar penuh" type="button">
+<svg aria-hidden="true" fill="none" height="14" viewbox="0 0 24 24" width="14">
+<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="hidden sm:inline" id="fullscreenLabel">Layar Penuh</span>
+</button>
+<!-- Hamburger Menu Toggle untuk Mobile & Tablet -->
+<button aria-controls="mobileNavDrawer" aria-expanded="false" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-[38px] h-[38px] rounded-full border border-brand-hairline bg-white hover:bg-brand-navyTint text-brand-ink transition-colors" id="mobileMenuBtn" type="button">
+<svg aria-hidden="true" fill="none" height="18" id="menuIconOpen" viewbox="0 0 24 24" width="18">
+<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<svg aria-hidden="true" class="hidden" fill="none" height="18" id="menuIconClose" viewbox="0 0 24 24" width="18">
+<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden lg:hidden border-t border-brand-hairline bg-white px-4 py-3 shadow-md" id="mobileNavDrawer">
+<nav aria-label="Navigasi seluler" class="grid grid-cols-1 gap-1">
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-ink hover:bg-brand-navyTint" href="#simulasi-3d">1. Simulasi 3D P.A.S.S.</a>
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-ink hover:bg-brand-navyTint" href="#pengertian-fungsi">2. Pengertian &amp; Batas Penggunaan APAR</a>
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-ink hover:bg-brand-navyTint" href="#bagian-apar">3. Anatomi 3D &amp; Komponen APAR</a>
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-ink hover:bg-brand-navyTint" href="#cara-kerja">4. Cara Kerja &amp; Segitiga Api</a>
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-ink hover:bg-brand-navyTint" href="#jenis-kebakaran">5. Klasifikasi Kebakaran &amp; Media</a>
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-ink hover:bg-brand-navyTint" href="#panduan-pass">6. Panduan Rinci Metode P.A.S.S.</a>
+<a class="mobile-nav-link px-3.5 py-2 rounded-lg text-[13.5px] font-medium text-brand-red hover:bg-brand-redSoft" href="#keselamatan-darurat">7. Keselamatan &amp; Nomor Darurat</a>
+</nav>
+</div>
+</header>
+<!-- ========================================================================
+       1. HERO & SIMULASI 3D SEMI-OTOMATIS INTERAKTIF
+       ======================================================================== -->
+<section class="pt-5 pb-9 sm:pt-10 sm:pb-14 bg-gradient-to-b from-brand-navyTint/60 via-white to-white" id="top">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6" id="simulasi-3d">
+<!-- Hero Intro (Proportional Mobile & Desktop Typography + Quick Learning Path Strip) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end mb-6 sm:mb-9 reveal-block">
+<div class="lg:col-span-8">
+<div class="inline-flex items-center gap-2 rounded-full bg-brand-navy text-white px-3.5 py-1 text-[11px] sm:text-[12px] font-bold tracking-[0.06em] uppercase mb-3">
+<span class="w-2 h-2 rounded-full bg-brand-red"></span>
+<span>PANDUAN PRAKTIS KESELAMATAN SEKOLAH &amp; UMUM</span>
+</div>
+<h1 class="font-display font-bold text-[26px] sm:text-[42px] lg:text-[50px] leading-[1.13] tracking-[-0.025em] text-brand-ink">
+            Kenali dan Pelajari Cara Memakai <span class="text-brand-red">APAR</span> dengan Tepat.
+          </h1>
+<p class="text-[14.5px] sm:text-[16.5px] text-brand-body leading-[1.65] mt-3 max-w-[680px]">
+<strong>Alat Pemadam Api Ringan (APAR)</strong> digunakan untuk menangani api kecil pada tahap awal sebelum membesar. Jalankan simulasi 3D di bawah untuk melihat urutan tahapan <strong>P.A.S.S.</strong>, lalu pelajari komponen serta cara memilih media yang tepat di setiap bagian.
+          </p>
+</div>
+<!-- Ringkasan Peta Materi (Berdampingan di Desktop, Kompak 3 Kolom di HP) -->
+<div class="lg:col-span-4 grid grid-cols-3 gap-2">
+<a class="edu-subcard p-2.5 sm:p-3 text-center no-underline block" href="#bagian-apar">
+<span class="block font-display font-extrabold text-[16px] sm:text-[20px] text-brand-navy leading-tight">6</span>
+<span class="block text-[11px] sm:text-[11.5px] font-medium text-brand-body mt-0.5 leading-snug">Komponen 3D</span>
+</a>
+<a class="edu-subcard p-2.5 sm:p-3 text-center no-underline block" href="#jenis-kebakaran">
+<span class="block font-display font-extrabold text-[16px] sm:text-[20px] text-brand-red leading-tight">A–D</span>
+<span class="block text-[11px] sm:text-[11.5px] font-medium text-brand-body mt-0.5 leading-snug">Kelas Api</span>
+</a>
+<a class="edu-subcard p-2.5 sm:p-3 text-center no-underline block" href="#panduan-pass">
+<span class="block font-display font-extrabold text-[16px] sm:text-[20px] text-brand-ink leading-tight">4</span>
+<span class="block text-[11px] sm:text-[11.5px] font-medium text-brand-body mt-0.5 leading-snug">Tahap P.A.S.S.</span>
+</a>
+</div>
+</div>
+<!-- SIMULATION STUDIO: STATUS, STAGE, CAMERA, ACTIONS, LEARNING PROGRESS -->
+<div class="sim-card">
+<div class="sim-topline">
+<div class="sim-topline-main">
+<span class="sim-kicker">STUDIO SIMULASI INTERAKTIF</span>
+<div class="sim-status-row">
+<span class="sim-status-badge" id="simStatusBadge">
+<span class="sim-status-dot" id="simStatusDot"></span>
+<span id="simStatusText">Siap Simulasi · Api Menyala di Tong</span>
+</span>
+<span class="sim-stage-tag" id="simStageTag">Mode: Siaga</span>
+</div>
+</div>
+<p class="sim-topline-note">Putar atau perbesar model 3D kapan saja. Tekan tombol <strong>Mulai Simulasi</strong> untuk menjalankan peragaan P.A.S.S.</p>
+</div>
+<div class="sim-stage-frame">
+<div id="apar3dViewport">
+<canvas aria-label="Model tiga dimensi APAR dan tong latihan dengan api simulasi" id="apar3dCanvas" role="img"></canvas>
+</div>
+<div aria-hidden="true" class="sim-stage-label">
+<span class="sim-stage-label-dot"></span>
+<span>MODEL 3D</span>
+<span class="sim-stage-label-divider"></span>
+<span>APAR · TITIK API LATIHAN</span>
+</div>
+<div aria-live="polite" class="hidden sim-extinguished-banner" id="simExtinguishedBanner" role="status">
+<span class="sim-extinguished-check">✓</span>
+<span>Simulasi selesai · Api padam tertutup serbuk putih APAR</span>
+</div>
+</div>
+<div class="sim-camera-dock">
+<div class="sim-camera-copy">
+<span class="sim-section-eyebrow">EKSPLORASI MODEL</span>
+<strong>Putar 360° dan perbesar tampilan 3D</strong>
+<p>Geser layar pada area model untuk memutar sudut pandang, atau gunakan tombol kontrol di samping.</p>
+</div>
+<div aria-label="Kontrol tampilan model 3D" class="sim-camera-actions">
+<button aria-pressed="false" class="sim-camera-btn sim-xray-btn" id="btnXray3d" title="Tampilkan bagian dalam tabung" type="button">Isi Tabung (X-Ray)</button>
+<button aria-label="Perbesar tampilan 3D" class="sim-camera-btn sim-zoom-btn" id="btnZoomIn3d" title="Zoom in" type="button">+</button>
+<button aria-label="Perkecil tampilan 3D" class="sim-camera-btn sim-zoom-btn" id="btnZoomOut3d" title="Zoom out" type="button">−</button>
+<button class="sim-camera-btn sim-reset-view-btn" id="btnResetView3d" title="Kembalikan sudut pandang awal" type="button">Reset View</button>
+</div>
+</div>
+<div class="sim-command-panel">
+<div class="sim-command-copy">
+<span class="sim-section-eyebrow">DEMONSTRASI TERPANDU</span>
+<h3>Urutan penggunaan P.A.S.S.</h3>
+<p>Tekan mulai untuk melihat keempat tahap bergerak otomatis. Media ini adalah simulasi edukasi visual.</p>
+</div>
+<div aria-label="Kontrol demonstrasi" class="sim-action-grid">
+<button class="sim-action-btn sim-action-primary" id="btnStartSim" type="button">
+<svg aria-hidden="true" fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><path d="M8 5v14l11-7z"></path></svg>
+<span id="btnStartLabel">Mulai Simulasi</span>
+</button>
+<button class="sim-action-btn sim-action-secondary" disabled="" id="btnPauseSim" type="button">
+<span id="btnPauseLabel">Pause</span>
+</button>
+<button aria-label="Ulangi simulasi" class="sim-action-btn sim-action-secondary" id="btnReplaySim" type="button">
+<span>Ulangi</span>
+</button>
+<button class="sim-action-btn sim-action-quiet" id="btnResetSim" type="button">
+<span>Ke Awal</span>
+</button>
+</div>
+</div>
+<div class="sim-learning-panel">
+<div class="sim-progress-head">
+<div>
+<span class="sim-section-eyebrow">ALUR DEMONSTRASI</span>
+<strong>Progres P.A.S.S.</strong>
+</div>
+<span class="sim-progress-value" id="simProgressPercent">0% · Siap Dimulai</span>
+</div>
+<div aria-label="Progres demonstrasi" class="sim-progress-track">
+<div class="sim-progress-fill" id="simProgressBar" style="width:0%;"></div>
+</div>
+<div class="sim-step-grid">
+<button class="sim-step-pill" data-sim-jump="0" type="button">
+<span class="sim-step-top"><span class="sim-step-code">01 / PULL</span><span class="sim-step-state">Menunggu</span></span>
+<strong>Tarik pin pengaman</strong>
+</button>
+<button class="sim-step-pill" data-sim-jump="1" type="button">
+<span class="sim-step-top"><span class="sim-step-code">02 / AIM</span><span class="sim-step-state">Menunggu</span></span>
+<strong>Arahkan ke pangkal api</strong>
+</button>
+<button class="sim-step-pill" data-sim-jump="2" type="button">
+<span class="sim-step-top"><span class="sim-step-code">03 / SQUEEZE</span><span class="sim-step-state">Menunggu</span></span>
+<strong>Tekan tuas katup</strong>
+</button>
+<button class="sim-step-pill" data-sim-jump="3" type="button">
+<span class="sim-step-top"><span class="sim-step-code">04 / SWEEP</span><span class="sim-step-state">Menunggu</span></span>
+<strong>Sapukan kiri dan kanan</strong>
+</button>
+</div>
+<!-- Clean solid explanation box (zero glow) -->
+<div class="sim-live-card">
+<span aria-hidden="true" class="sim-live-icon">i</span>
+<div>
+<strong id="simLiveHeading">Tekan “Mulai Simulasi” untuk melihat demonstrasi.</strong>
+<p id="simLiveDesc">Model akan memperagakan urutan P.A.S.S. secara otomatis. Kamera 3D tetap dapat diputar dan diperbesar saat demonstrasi berlangsung.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================
+       MAIN EDUCATIONAL CONTENT (Alur Belajar Terhubung Bagian 01 - 06)
+       ======================================================================== -->
+<main class="divide-y divide-brand-hairline">
+<!-- ======================================================================
+         2. PENGERTIAN DAN FUNGSI APAR (Dengan Ilustrasi Skema & Side-by-Side Visual)
+         ====================================================================== -->
+<section class="py-10 sm:py-16" id="pengertian-fungsi">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 space-y-6 sm:space-y-8">
+<div class="max-w-[760px] reveal-block">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.11em] text-brand-red">
+              BAGIAN 01 · DASAR PENGETAHUAN
+            </span>
+
+</div>
+<h2 class="font-display font-bold text-[22px] sm:text-[34px] lg:text-[38px] leading-[1.18] tracking-[-0.02em] text-brand-ink">
+            Pengertian dan Batas Penggunaan APAR
+          </h2>
+<p class="text-[14.5px] sm:text-[16px] text-brand-body leading-[1.65] mt-2.5">
+            Setelah melihat cara kerjanya secara sekilas pada simulasi di atas, pahami terlebih dahulu fungsi utama tabung merah ini serta kapan alat ini boleh digunakan.
+          </p>
+</div>
+<div class="edu-card p-4 sm:p-7 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+<!-- Kolom Kiri: Foto Lokasi APAR + Diagram Skema Kapan Boleh Dipakai -->
+<div class="lg:col-span-5 reveal-media space-y-4">
+<div class="rounded-[12px] overflow-hidden border border-brand-hairline bg-slate-900 aspect-[16/10]">
+<img alt="Tabung APAR terpasang pada dinding bangunan di area yang mudah terlihat" class="w-full h-full object-cover object-center" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x500/0F2A44/FFFFFF?text=TABUNG+APAR+SIAGA';" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fire_Extinguisher,_MDVMHC.JPG?width=900"/>
+</div>
+<!-- Visual Skema Perbandingan Situasi (Tidak Polos!) -->
+<div class="clean-textbox p-3.5 sm:p-4 space-y-2.5">
+<span class="block text-[11px] font-bold uppercase tracking-[0.07em] text-brand-navy">
+                INDIKATOR KAPAN APAR DIGUNAKAN
+              </span>
+<div class="grid grid-cols-2 gap-2.5">
+<div class="rounded-[10px] bg-emerald-50 border border-emerald-200 p-2.5 sm:p-3">
+<div class="flex items-center gap-1.5 text-emerald-800 font-bold text-[12px] sm:text-[12.5px]">
+<span class="w-4 h-4 rounded-full bg-emerald-600 text-white grid place-items-center text-[10px] shrink-0">✓</span>
+<span>Api Tahap Awal</span>
+</div>
+<p class="text-[11.5px] sm:text-[12px] text-emerald-950/85 leading-[1.45] mt-1.5 m-0">
+                    Api masih kecil (seukuran tempat sampah/kompor), asap tipis, dan pintu keluar di belakang Anda aman.
+                  </p>
+</div>
+<div class="rounded-[10px] bg-brand-redSoft border border-brand-red/25 p-2.5 sm:p-3">
+<div class="flex items-center gap-1.5 text-brand-red font-bold text-[12px] sm:text-[12.5px]">
+<span class="w-4 h-4 rounded-full bg-brand-red text-white grid place-items-center text-[10px] shrink-0">✕</span>
+<span>Wajib Evakuasi</span>
+</div>
+<p class="text-[11.5px] sm:text-[12px] text-brand-ink leading-[1.45] mt-1.5 m-0">
+                    Api menjalar cepat ke plafon, asap pekat menghalangi pandangan, atau jalur keluar mulai tertutup.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Kolom Kanan: Penjelasan Terstruktur dengan Kartu Ikon Berdampingan -->
+<div class="lg:col-span-7 reveal-block space-y-4">
+<div class="clean-textbox-accent p-4 sm:p-5">
+<span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-navy mb-1">
+                DEFINISI RINGKAS
+              </span>
+<h3 class="font-display font-bold text-[18px] sm:text-[23px] leading-[1.28] text-brand-ink">
+                Tabung pemadam portabel untuk mengendalikan api kecil sejak dini.
+              </h3>
+<p class="text-[14px] sm:text-[15px] text-brand-body leading-[1.65] mt-2 m-0">
+<strong>APAR (Alat Pemadam Api Ringan)</strong> adalah tabung pemadam jinjing berisi media pemadam bertekanan yang dirancang agar mudah diangkat satu orang. Kapasitas tabung jinjing umumnya berkisar <strong>1 kg hingga 9 kg</strong> dan ditempatkan di dinding koridor agar cepat terlihat saat keadaan darurat.
+              </p>
+</div>
+<!-- 3 Poin Fungsi dengan Ikon Visual Berdampingan (Kompak & Enak Dibaca di HP) -->
+<div class="space-y-2.5 stagger-grid reveal-block">
+<div class="edu-subcard p-3.5 sm:p-4 stagger-item flex items-start gap-3">
+<span class="w-9 h-9 rounded-[10px] bg-brand-red text-white grid place-items-center shrink-0 mt-0.5">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<path d="M12 3c-2.5 3.5-5 6.2-5 9.5a5 5 0 0 0 10 0C17 9.2 14.5 6.5 12 3Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<div>
+<strong class="block text-[14px] sm:text-[15px] font-bold text-brand-ink">1. Memadamkan Titik Api Awal</strong>
+<p class="text-[13px] sm:text-[14px] text-brand-body leading-[1.55] mt-0.5 m-0">
+                    Menghentikan percikan api kecil—misalnya kertas terbakar atau korsleting stopkontak—sebelum merambat ke meja, tirai, atau bangunan.
+                  </p>
+</div>
+</div>
+<div class="edu-subcard p-3.5 sm:p-4 stagger-item flex items-start gap-3">
+<span class="w-9 h-9 rounded-[10px] bg-brand-navy text-white grid place-items-center shrink-0 mt-0.5">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<path d="M9 11l3 3L22 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</span>
+<div>
+<strong class="block text-[14px] sm:text-[15px] font-bold text-brand-ink">2. Disesuaikan dengan Jenis Bahan Terbakar</strong>
+<p class="text-[13px] sm:text-[14px] text-brand-body leading-[1.55] mt-0.5 m-0">
+                    Setiap tabung memiliki kode huruf kelas kebakaran (<strong>A, B, C, atau D</strong>) pada labelnya yang menentukan jenis api yang aman dipadamkan.
+                  </p>
+</div>
+</div>
+<div class="edu-subcard p-3.5 sm:p-4 stagger-item flex items-start gap-3">
+<span class="w-9 h-9 rounded-[10px] bg-brand-navyMid text-white grid place-items-center shrink-0 mt-0.5">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<path d="M13 4h5v5M18 4l-7 7M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<div>
+<strong class="block text-[14px] sm:text-[15px] font-bold text-brand-ink">3. Keselamatan Jiwa &amp; Evakuasi Tetap Utama</strong>
+<p class="text-[13px] sm:text-[14px] text-brand-body leading-[1.55] mt-0.5 m-0">
+                    Pelajar dan masyarakat umum wajib mengutamakan jalur evakuasi serta segera melapor kepada guru, petugas gedung, atau Damkar.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         3. BAGIAN-BAGIAN TABUNG APAR (INTERACTIVE 3D ANATOMY + CALLOUT POINTERS)
+         ====================================================================== -->
+<section class="py-10 sm:py-16 bg-brand-navyTint/40" id="bagian-apar">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 space-y-6 sm:space-y-8">
+<div class="max-w-[780px] reveal-block">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.11em] text-brand-red">
+              BAGIAN 02 · INSPEKTOR ANATOMI 3D
+            </span>
+
+</div>
+<h2 class="font-display font-bold text-[22px] sm:text-[34px] lg:text-[38px] leading-[1.18] tracking-[-0.02em] text-brand-ink">
+            Bagian-Bagian Tabung APAR &amp; Cara Mengeceknya
+          </h2>
+<p class="text-[14.5px] sm:text-[16px] text-brand-body leading-[1.65] mt-2.5">
+            Ketuk salah satu <strong>penunjuk nomor (1–6)</strong> pada model 3D atau pilih nama komponen di samping untuk menyorot posisi bagian tersebut, melihat struktur dalamnya, dan mengetahui cara mengecek kelayakannya.
+          </p>
+</div>
+<!-- WORKSPACE ANATOMI 3D INTERAKTIF -->
+<div class="edu-card p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
+<!-- Kiri: Viewport 3D Anatomi dengan Pin Petunjuk Komponen -->
+<div class="lg:col-span-6 flex flex-col gap-3">
+<div class="relative h-[320px] sm:h-[430px] rounded-[14px] overflow-hidden border border-brand-hairline bg-gradient-to-b from-[#E8EFF6] via-[#F6F9FC] to-[#E3E9F0]">
+<div id="anatomy3dViewport">
+<canvas aria-label="Model 3D anatomi komponen tabung APAR dengan penunjuk interaktif" id="anatomy3dCanvas" role="img"></canvas>
+</div>
+<!-- Label Atas Viewport -->
+<div class="absolute top-3 left-3 pointer-events-none inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/95 border border-brand-hairline text-[10.5px] font-bold text-brand-navy">
+<span class="w-2 h-2 rounded-full bg-brand-red"></span>
+<span>PUTAR 360° · KETUK PIN KOMPONEN</span>
+</div>
+<!-- 6 Pin Petunjuk 3D (Posisi diperbarui real-time mengikuti proyeksi kamera 3D) -->
+<button class="anatomy-pin is-active" data-part-idx="0" id="anaPin0" type="button">
+<span class="anatomy-pin-num">1</span>
+<span>Pin</span>
+</button>
+<button class="anatomy-pin" data-part-idx="1" id="anaPin1" type="button">
+<span class="anatomy-pin-num">2</span>
+<span>Tuas</span>
+</button>
+<button class="anatomy-pin" data-part-idx="2" id="anaPin2" type="button">
+<span class="anatomy-pin-num">3</span>
+<span>Manometer</span>
+</button>
+<button class="anatomy-pin" data-part-idx="3" id="anaPin3" type="button">
+<span class="anatomy-pin-num">4</span>
+<span>Selang</span>
+</button>
+<button class="anatomy-pin" data-part-idx="4" id="anaPin4" type="button">
+<span class="anatomy-pin-num">5</span>
+<span>Pipa Celup</span>
+</button>
+<button class="anatomy-pin" data-part-idx="5" id="anaPin5" type="button">
+<span class="anatomy-pin-num">6</span>
+<span>Label</span>
+</button>
+<!-- Kontrol Cepat Bawah Viewport Anatomi -->
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+<button class="px-3 h-[34px] rounded-lg bg-white/95 hover:bg-white border border-brand-hairline text-brand-navy text-[11.5px] font-bold transition-colors" id="btnAnatomyXray" type="button">
+                  Lihat Dalam Tabung
+                </button>
+<button class="px-3 h-[34px] rounded-lg bg-brand-navy hover:bg-brand-navyDark text-white text-[11.5px] font-bold transition-colors" id="btnAnatomyReset" type="button">
+                  Reset Posisi
+                </button>
+</div>
+</div>
+</div>
+<!-- Kanan: 6 Tombol Pemilih Komponen (2 Kolom di HP & Desktop) + Kartu Penjelasan Non-Glowing -->
+<div class="lg:col-span-6 flex flex-col justify-between gap-4">
+<div>
+<span class="block text-[11px] font-bold uppercase tracking-[0.08em] text-brand-muted mb-2.5">
+                PILIH KOMPONEN UNTUK FOKUS KAMERA 3D:
+              </span>
+<div aria-label="Pilih komponen tabung APAR" class="grid grid-cols-2 gap-2" role="tablist">
+<button class="ana-part-btn text-left p-2.5 sm:p-3 rounded-[10px] border-2 border-brand-red bg-brand-redSoft/45 transition-all" data-part-idx="0" type="button">
+<span class="block text-[10px] font-bold uppercase text-brand-red">KOMPONEN 01</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Pin Pengaman</strong>
+</button>
+<button class="ana-part-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint transition-all" data-part-idx="1" type="button">
+<span class="block text-[10px] font-bold uppercase text-brand-navy">KOMPONEN 02</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Tuas &amp; Pegangan</strong>
+</button>
+<button class="ana-part-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint transition-all" data-part-idx="2" type="button">
+<span class="block text-[10px] font-bold uppercase text-emerald-700">KOMPONEN 03</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Manometer Tekanan</strong>
+</button>
+<button class="ana-part-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint transition-all" data-part-idx="3" type="button">
+<span class="block text-[10px] font-bold uppercase text-brand-red">KOMPONEN 04</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Selang &amp; Nozzle</strong>
+</button>
+<button class="ana-part-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint transition-all" data-part-idx="4" type="button">
+<span class="block text-[10px] font-bold uppercase text-brand-navyMid">KOMPONEN 05</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Pipa Celup (Dalam)</strong>
+</button>
+<button class="ana-part-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint transition-all" data-part-idx="5" type="button">
+<span class="block text-[10px] font-bold uppercase text-brand-muted">KOMPONEN 06</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Label Kelas Api</strong>
+</button>
+</div>
+</div>
+<!-- Kartu Detail Komponen Aktif (Solid Border, Zero Glow) -->
+<div class="clean-textbox-accent p-4 sm:p-5 space-y-3" id="anaDetailBox">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="px-2.5 py-0.5 rounded-md bg-brand-redSoft text-brand-red text-[11px] font-bold uppercase" id="anaBadge">
+                  KOMPONEN 01 · PENGUNCI KATUP
+                </span>
+<span class="text-[11.5px] font-medium text-brand-muted" id="anaLocation">
+                  Posisi: Leher Katup Atas
+                </span>
+</div>
+<h3 class="font-display font-bold text-[18px] sm:text-[21px] text-brand-ink m-0" id="anaTitle">
+                Pin Pengaman (Safety Pin)
+              </h3>
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6] m-0" id="anaDesc">
+                Pin logam bercincin yang mengunci tuas atas agar katup tidak tertekan secara tidak sengaja saat tabung dipindahkan. Pin ini wajib ditarik keluar terlebih dahulu pada tahap <strong>Pull</strong>.
+              </p>
+<div class="rounded-[10px] bg-white border border-brand-hairline p-3 flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold grid place-items-center shrink-0 mt-0.5">✓</span>
+<div class="text-[12.5px] sm:text-[13px] text-brand-ink leading-[1.5]">
+<strong>Cara Cek Kondisi Baik:</strong> <span id="anaCheckTip">Pastikan pin terpasang lurus, cincin tidak bengkok, dan segel plastik pengikatnya masih utuh (belum pernah dipakai).</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         4. CARA KERJA DAN PRINSIP SEGITIGA API (Alur Internal + Diagram Interaktif)
+         ====================================================================== -->
+<section class="py-10 sm:py-16" id="cara-kerja">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 space-y-6 sm:space-y-8">
+<div class="max-w-[780px] reveal-block">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.11em] text-brand-red">
+              BAGIAN 03 · MEKANISME PEMADAMAN
+            </span>
+
+</div>
+<h2 class="font-display font-bold text-[22px] sm:text-[34px] lg:text-[38px] leading-[1.18] tracking-[-0.02em] text-brand-ink">
+            Cara Kerja APAR dan Prinsip Segitiga Api
+          </h2>
+<p class="text-[14.5px] sm:text-[16px] text-brand-body leading-[1.65] mt-2.5">
+            Komponen tabung yang baru saja Anda pelajari bekerja bersama untuk mendorong media pemadam keluar dan memutus salah satu dari tiga unsur pembentuk api.
+          </p>
+</div>
+<!-- Visual Alur Singkat: Bagaimana Media Keluar dari Tabung (3 Langkah Horizontal Kompak) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger-grid reveal-block">
+<div class="edu-subcard p-3.5 sm:p-4 stagger-item flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-brand-navy text-white font-display font-bold text-[13px] grid place-items-center shrink-0">1</span>
+<div class="text-[12.5px] sm:text-[13px] leading-[1.45]">
+<strong class="block text-brand-ink">Gas Pendorong Menekan</strong>
+<span class="text-brand-body">Gas Nitrogen di ruang atas menekan permukaan media pemadam ke bawah.</span>
+</div>
+</div>
+<div class="edu-subcard p-3.5 sm:p-4 stagger-item flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-brand-navyMid text-white font-display font-bold text-[13px] grid place-items-center shrink-0">2</span>
+<div class="text-[12.5px] sm:text-[13px] leading-[1.45]">
+<strong class="block text-brand-ink">Naik Lewat Pipa Celup</strong>
+<span class="text-brand-body">Saat tuas ditekan, media terdorong naik melalui pipa celup menuju selang.</span>
+</div>
+</div>
+<div class="edu-subcard p-3.5 sm:p-4 stagger-item flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-brand-red text-white font-display font-bold text-[13px] grid place-items-center shrink-0">3</span>
+<div class="text-[12.5px] sm:text-[13px] leading-[1.45]">
+<strong class="block text-brand-ink">Memutus Segitiga Api</strong>
+<span class="text-brand-body">Semprotan media menutup oksigen atau menurunkan suhu sumber api.</span>
+</div>
+</div>
+</div>
+<!-- Diagram Interaktif Segitiga Api + Penjelasan Berdampingan -->
+<div class="edu-card p-4 sm:p-7 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+<div class="lg:col-span-6 reveal-media space-y-2.5">
+<div class="rounded-[14px] border border-brand-hairline diagram-surface p-3.5 sm:p-5">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+<span class="text-[11px] font-bold uppercase tracking-[0.06em] text-brand-navy">DIAGRAM INTERAKTIF SEGITIGA API</span>
+<span class="px-2.5 py-1 rounded-md bg-brand-redSoft text-brand-red text-[11px] font-bold" id="triangleStatusBadge">
+                  Api Menyala (3 Unsur Lengkap)
+                </span>
+</div>
+<div class="bg-white border border-brand-hairline rounded-[12px] p-3 sm:p-4 flex flex-col items-center">
+<svg aria-label="Diagram interaktif segitiga api: Panas, Oksigen, dan Bahan Bakar" class="w-full max-w-[320px] h-auto" role="img" viewbox="0 0 360 220">
+<polygon fill="#FDECEC" id="trianglePolygon" points="180,32 62,178 298,178" stroke="#E30613" stroke-linejoin="round" stroke-width="2.5" style="transition: all 0.35s ease;"></polygon>
+<rect fill="#0F2A44" height="25" rx="6" width="160" x="100" y="99"></rect>
+<text fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="9.5" font-weight="700" id="triangleCenterLabel" text-anchor="middle" x="180" y="115">KLIK SALAH SATU UNSUR</text>
+<g class="triangle-trigger cursor-pointer" data-tri="heat">
+<circle cx="180" cy="32" fill="#E30613" r="21"></circle>
+<text fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="180" y="36">PANAS</text>
+<text fill="#23252D" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" x="180" y="67">Sumber Panas</text>
+</g>
+<g class="triangle-trigger cursor-pointer" data-tri="oxygen">
+<circle cx="62" cy="178" fill="#0F2A44" r="21"></circle>
+<text fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="62" y="182">O₂</text>
+<text fill="#23252D" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" x="74" y="209">Oksigen Udara</text>
+</g>
+<g class="triangle-trigger cursor-pointer" data-tri="fuel">
+<circle cx="298" cy="178" fill="#23252D" r="21"></circle>
+<text fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="298" y="182">BAHAN</text>
+<text fill="#23252D" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" x="286" y="209">Bahan Bakar</text>
+</g>
+</svg>
+</div>
+<div class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3">
+<button class="tri-action-btn px-2 py-2 rounded-lg bg-white hover:bg-brand-navyTint border border-brand-hairline text-[11px] sm:text-[12px] font-bold text-brand-ink transition-all" data-tri="heat" type="button">
+                  Dinginkan Panas
+                </button>
+<button class="tri-action-btn px-2 py-2 rounded-lg bg-white hover:bg-brand-navyTint border border-brand-hairline text-[11px] sm:text-[12px] font-bold text-brand-ink transition-all" data-tri="oxygen" type="button">
+                  Tutup Oksigen
+                </button>
+<button class="tri-action-btn px-2 py-2 rounded-lg bg-white hover:bg-brand-navyTint border border-brand-hairline text-[11px] sm:text-[12px] font-bold text-brand-ink transition-all" data-tri="fuel" type="button">
+                  Pisah Bahan Api
+                </button>
+</div>
+</div>
+</div>
+<!-- Penjelasan Dinamis -->
+<div class="lg:col-span-6 reveal-block space-y-3.5">
+<span class="inline-block px-3 py-1 rounded-md bg-brand-navyTint text-brand-navy text-[11px] font-bold uppercase tracking-wider" id="triBadgeText">
+              PRINSIP PEMUTUSAN REAKSI API
+            </span>
+<h3 class="font-display font-bold text-[19px] sm:text-[26px] leading-[1.24] text-brand-ink" id="triHeadingText">
+              Menghilangkan satu unsur saja sudah cukup untuk memadamkan api.
+            </h3>
+<p class="text-[14px] sm:text-[15.5px] text-brand-body leading-[1.65]" id="triBodyText">
+              Api muncul ketika <strong>Panas</strong>, <strong>Oksigen</strong>, dan <strong>Bahan Bakar</strong> bertemu secara bersamaan. Media pemadam di dalam APAR bekerja memutus salah satu dari ketiga unsur tersebut—misalnya menyelimuti permukaan benda agar terpisah dari oksigen atau menyerap panas hingga suhu turun di bawah titik nyala.
+            </p>
+<div class="clean-textbox-accent p-3.5 sm:p-4 flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-brand-red text-white font-bold text-[11px] grid place-items-center shrink-0 mt-0.5">✓</span>
+<p class="text-[13px] sm:text-[14px] text-brand-body leading-[1.55] m-0" id="triExampleText">
+<strong>Contoh sehari-hari:</strong> Saat serbuk kimia kering menyelimuti kertas atau kayu yang terbakar, lapisan serbuk menutup kontak dengan oksigen di udara sehingga nyala api padam.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         5. JENIS KEBAKARAN DAN MEDIA PEMADAM YANG SESUAI (Standar Indonesia)
+         ====================================================================== -->
+<section class="py-10 sm:py-16 bg-brand-navyTint/40" id="jenis-kebakaran">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 space-y-6 sm:space-y-8">
+<div class="max-w-[780px] reveal-block">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.11em] text-brand-red">
+              BAGIAN 04 · KLASIFIKASI STANDAR INDONESIA
+            </span>
+
+</div>
+<h2 class="font-display font-bold text-[22px] sm:text-[34px] lg:text-[38px] leading-[1.18] tracking-[-0.02em] text-brand-ink">
+            Jenis Kebakaran dan Media Pemadam yang Sesuai
+          </h2>
+<p class="text-[14.5px] sm:text-[16px] text-brand-body leading-[1.65] mt-2.5">
+            Karena setiap bahan terbakar memiliki sifat berbeda, Indonesia mengelompokkan kebakaran ke dalam <strong>4 kelas utama (A, B, C, dan D)</strong>. Gunakan alat bantu pilih cepat di bawah atau pelajari keempat kartunya agar tidak salah memilih media pemadam.
+          </p>
+</div>
+<!-- Alat Bantu Interaktif: Pencocokan Cepat Sumber Api -> Kelas & Media -->
+<div class="edu-card p-4 sm:p-6 space-y-3.5 reveal-block">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[11.5px] font-bold uppercase tracking-[0.07em] text-brand-navy">
+              UJI PEMAHAMAN CEPAT · PILIH CONTOH BENDA YANG TERBAKAR:
+            </span>
+<span class="text-[11.5px] text-brand-muted">Ketuk untuk melihat media aman</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<button class="fire-quiz-btn text-left p-2.5 sm:p-3 rounded-[10px] border-2 border-brand-navy bg-brand-navyTint/60 transition-all" data-fclass="A" type="button">
+<span class="block text-[10px] font-bold text-brand-navy uppercase">SKENARIO 1</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Kertas &amp; Kursi Kayu</strong>
+</button>
+<button class="fire-quiz-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint/40 transition-all" data-fclass="B" type="button">
+<span class="block text-[10px] font-bold text-brand-red uppercase">SKENARIO 2</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Bensin &amp; Minyak</strong>
+</button>
+<button class="fire-quiz-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint/40 transition-all" data-fclass="C" type="button">
+<span class="block text-[10px] font-bold text-amber-700 uppercase">SKENARIO 3</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Stopkontak &amp; PC</strong>
+</button>
+<button class="fire-quiz-btn text-left p-2.5 sm:p-3 rounded-[10px] border border-brand-hairline bg-white hover:bg-brand-navyTint/40 transition-all" data-fclass="D" type="button">
+<span class="block text-[10px] font-bold text-brand-muted uppercase">SKENARIO 4</span>
+<strong class="block text-[12.5px] sm:text-[13.5px] font-bold text-brand-ink mt-0.5">Logam Magnesium</strong>
+</button>
+</div>
+<div class="clean-textbox p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center" id="fireQuizResult">
+<div class="sm:col-span-8">
+<span class="inline-block px-2.5 py-0.5 rounded bg-brand-navy text-white text-[11px] font-bold" id="fqClassBadge">
+                TERMASUK KEBAKARAN KELAS A (BENDA PADAT)
+              </span>
+<p class="text-[13px] sm:text-[14px] text-brand-ink leading-[1.55] mt-1.5 m-0" id="fqAdvice">
+<strong>Media yang direkomendasikan:</strong> Gunakan APAR berlabel huruf <strong>A</strong> seperti <em>Dry Chemical Powder</em> (Serbuk), <em>Foam</em> (Busa), atau <em>Water</em> (Air) untuk mendinginkan bara.
+              </p>
+</div>
+<div class="sm:col-span-4 rounded-[8px] bg-brand-redSoft border border-brand-red/20 p-2.5 text-[12px] text-brand-ink">
+<strong class="text-brand-red block">Perhatian:</strong>
+<span id="fqWarning">Pastikan bara kayu/kertas benar-benar dingin agar tidak menyala kembali.</span>
+</div>
+</div>
+</div>
+<!-- 4 Kartu Klasifikasi Kebakaran dengan Ikon Visual & Indikator Cocok vs Dilarang -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 stagger-grid reveal-block">
+<!-- Kelas A -->
+<article class="edu-card edu-card-interactive p-4 sm:p-6 stagger-item space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-brand-navy text-white font-display font-extrabold text-[18px] grid place-items-center shrink-0">A</span>
+<div>
+<span class="block text-[11px] font-bold uppercase tracking-wider text-brand-navy">KELAS A · BENDA PADAT</span>
+<h3 class="font-display font-bold text-[17px] sm:text-[19px] text-brand-ink leading-tight">Kayu, Kertas, Kain &amp; Plastik</h3>
+</div>
+</div>
+<svg aria-hidden="true" class="text-brand-navy shrink-0" fill="none" height="26" viewbox="0 0 24 24" width="26">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6] m-0">
+              Kebakaran pada benda padat non-logam yang menyisakan bara atau abu, seperti tumpukan buku di sekolah, kursi kayu, atau tempat sampah kertas.
+            </p>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="rounded-[8px] bg-emerald-50 border border-emerald-200 p-2.5 text-[12px] text-emerald-950">
+<strong class="block text-emerald-800">✓ Media Sesuai:</strong>
+                Powder (ABC), Busa (Foam), atau Air.
+              </div>
+<div class="rounded-[8px] bg-slate-100 border border-slate-200 p-2.5 text-[12px] text-brand-body">
+<strong class="block text-brand-ink">! Catatan:</strong>
+                CO₂ kurang efektif menahan bara kertas/kayu.
+              </div>
+</div>
+</article>
+<!-- Kelas B -->
+<article class="edu-card edu-card-interactive p-4 sm:p-6 stagger-item space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-brand-red text-white font-display font-extrabold text-[18px] grid place-items-center shrink-0">B</span>
+<div>
+<span class="block text-[11px] font-bold uppercase tracking-wider text-brand-red">KELAS B · CAIRAN &amp; GAS</span>
+<h3 class="font-display font-bold text-[17px] sm:text-[19px] text-brand-ink leading-tight">Bensin, Minyak, Cat &amp; LPG</h3>
+</div>
+</div>
+<svg aria-hidden="true" class="text-brand-red shrink-0" fill="none" height="26" viewbox="0 0 24 24" width="26">
+<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6] m-0">
+              Kebakaran yang bersumber dari cairan atau gas mudah menyala. Cairan yang terbakar tidak boleh disiram air karena minyak/bensin akan mengapung dan api menyebar.
+            </p>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="rounded-[8px] bg-emerald-50 border border-emerald-200 p-2.5 text-[12px] text-emerald-950">
+<strong class="block text-emerald-800">✓ Media Sesuai:</strong>
+                Powder (ABC), Busa (Foam), atau CO₂.
+              </div>
+<div class="rounded-[8px] bg-brand-redSoft border border-brand-red/20 p-2.5 text-[12px] text-brand-ink">
+<strong class="block text-brand-red">✕ Dilarang:</strong>
+                Jangan menyiram dengan air!
+              </div>
+</div>
+</article>
+<!-- Kelas C -->
+<article class="edu-card edu-card-interactive p-4 sm:p-6 stagger-item space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-amber-600 text-white font-display font-extrabold text-[18px] grid place-items-center shrink-0">C</span>
+<div>
+<span class="block text-[11px] font-bold uppercase tracking-wider text-amber-800">KELAS C · INSTALASI LISTRIK</span>
+<h3 class="font-display font-bold text-[17px] sm:text-[19px] text-brand-ink leading-tight">Stopkontak, Panel &amp; Komputer</h3>
+</div>
+</div>
+<svg aria-hidden="true" class="text-amber-700 shrink-0" fill="none" height="26" viewbox="0 0 24 24" width="26">
+<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6] m-0">
+              Kebakaran pada peralatan yang masih dialiri arus listrik. Wajib menggunakan media <strong>non-konduktif</strong> (tidak menghantarkan listrik) agar pengguna aman dari sengatan listrik.
+            </p>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="rounded-[8px] bg-emerald-50 border border-emerald-200 p-2.5 text-[12px] text-emerald-950">
+<strong class="block text-emerald-800">✓ Media Sesuai:</strong>
+                Gas CO₂ atau Serbuk Powder (C).
+              </div>
+<div class="rounded-[8px] bg-brand-redSoft border border-brand-red/20 p-2.5 text-[12px] text-brand-ink">
+<strong class="block text-brand-red">✕ Dilarang:</strong>
+                Air &amp; Busa (menghantarkan listrik).
+              </div>
+</div>
+</article>
+<!-- Kelas D -->
+<article class="edu-card edu-card-interactive p-4 sm:p-6 stagger-item space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-brand-ink text-white font-display font-extrabold text-[18px] grid place-items-center shrink-0">D</span>
+<div>
+<span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">KELAS D · LOGAM KHUSUS</span>
+<h3 class="font-display font-bold text-[17px] sm:text-[19px] text-brand-ink leading-tight">Magnesium, Titanium &amp; Natrium</h3>
+</div>
+</div>
+<svg aria-hidden="true" class="text-brand-ink shrink-0" fill="none" height="26" viewbox="0 0 24 24" width="26">
+<path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6] m-0">
+              Kebakaran pada logam reaktif bersuhu sangat tinggi yang biasanya dijumpai di laboratorium kimia khusus atau bengkel industri logam.
+            </p>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="rounded-[8px] bg-emerald-50 border border-emerald-200 p-2.5 text-[12px] text-emerald-950">
+<strong class="block text-emerald-800">✓ Media Sesuai:</strong>
+                Serbuk kimia khusus logam (Label D).
+              </div>
+<div class="rounded-[8px] bg-brand-redSoft border border-brand-red/20 p-2.5 text-[12px] text-brand-ink">
+<strong class="block text-brand-red">✕ Dilarang:</strong>
+                Air, Busa, maupun CO₂ biasa.
+              </div>
+</div>
+</article>
+</div>
+<!-- Catatan Akurasi Label Tabung (Solid Border, Zero Glow) -->
+<div class="clean-textbox-accent p-4 sm:p-5 reveal-block">
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6] m-0">
+<strong class="text-brand-ink">Catatan Penting Label Tabung:</strong> Periksa selalu simbol huruf kelas kebakaran (<strong>A, B, C, atau D</strong>) pada label tabung APAR sebelum digunakan. Tabung serbuk bertanda <strong>ABC</strong> dirancang untuk tiga kelas tersebut, tetapi tidak boleh dipakai untuk logam reaktif (Kelas D), dan residu serbuknya dapat mengotori perangkat elektronik sensitif.
+          </p>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         6. PANDUAN PENGGUNAAN P.A.S.S. (4 Langkah Berurutan + Visual Skema)
+         ====================================================================== -->
+<section class="py-10 sm:py-16" id="panduan-pass">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 space-y-6 sm:space-y-8">
+<div class="max-w-[780px] reveal-block">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.11em] text-brand-red">
+              BAGIAN 05 · PROSEDUR PENGOPERASIAN
+            </span>
+
+</div>
+<h2 class="font-display font-bold text-[22px] sm:text-[34px] lg:text-[38px] leading-[1.18] tracking-[-0.02em] text-brand-ink">
+            Panduan Rinci Metode P.A.S.S.
+          </h2>
+<p class="text-[14.5px] sm:text-[16px] text-brand-body leading-[1.65] mt-2.5">
+            Setelah memastikan jenis APAR sesuai dengan kelas kebakaran dan kondisi aman, terapkan 4 urutan standar <strong>P.A.S.S.</strong> (<em>Pull, Aim, Squeeze, Sweep</em>) secara berurutan di bawah ini.
+          </p>
+</div>
+<div class="edu-card overflow-hidden">
+<!-- Tab Selector 4 Langkah -->
+<div class="px-3.5 sm:px-8 py-3.5 bg-brand-navyTint/75 border-b border-brand-hairline flex flex-wrap items-center justify-between gap-2.5">
+<div aria-label="Pilih langkah metode P.A.S.S." class="gap-2" role="tablist">
+<button class="pass-guide-tab rounded-lg text-[13px] font-bold bg-brand-navy text-white transition-all" data-pass-idx="0" type="button">
+                1. Pull (Tarik)
+              </button>
+<button class="pass-guide-tab rounded-lg text-[13px] font-bold bg-white text-brand-ink border border-brand-hairline hover:border-brand-navy transition-all" data-pass-idx="1" type="button">
+                2. Aim (Arahkan)
+              </button>
+<button class="pass-guide-tab rounded-lg text-[13px] font-bold bg-white text-brand-ink border border-brand-hairline hover:border-brand-navy transition-all" data-pass-idx="2" type="button">
+                3. Squeeze (Tekan)
+              </button>
+<button class="pass-guide-tab rounded-lg text-[13px] font-bold bg-white text-brand-ink border border-brand-hairline hover:border-brand-navy transition-all" data-pass-idx="3" type="button">
+                4. Sweep (Sapukan)
+              </button>
+</div>
+<a class="text-[12.5px] font-bold text-brand-red hover:underline py-0.5" href="#simulasi-3d">
+              Uji pada Simulasi 3D ↑
+            </a>
+</div>
+<!-- Konten Langkah Aktif -->
+<div class="p-4 sm:p-7 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+<!-- Gambar & Keterangan -->
+<div class="lg:col-span-6 pass-fade-media space-y-2" id="passGuideMedia">
+<div class="relative rounded-[12px] overflow-hidden border border-brand-hairline bg-slate-900 aspect-[16/10]">
+<img alt="Ilustrasi tahap Pull menarik pin pengaman tabung APAR" class="w-full h-full object-cover object-center" id="passGuideImg" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x500/0F2A44/FFFFFF?text=1.+PULL+-+TARIK+PIN';" src="https://commons.wikimedia.org/wiki/Special:FilePath/DES_offers_fire_extinguisher_training_(6399251).jpg?width=900"/>
+<div class="absolute top-3 left-3 flex items-center gap-2">
+<span class="w-9 h-9 rounded-[10px] bg-brand-red text-white font-display font-bold text-[17px] grid place-items-center" id="passGuideLetter">
+                    P
+                  </span>
+<span class="px-3 py-1 rounded-lg bg-white/95 text-brand-ink text-[11.5px] font-bold border border-brand-hairline" id="passGuideBadge">
+                    TAHAP 1 DARI 4 · PULL
+                  </span>
+</div>
+</div>
+<p class="text-[12.5px] text-brand-muted leading-[1.5] m-0" id="passGuideCaption">
+<em>Keterangan ilustrasi:</em> Tarik pin pengaman pada leher katup hingga segel pengikatnya terputus sebelum menekan tuas.
+              </p>
+</div>
+<!-- Penjelasan Langkah -->
+<div class="lg:col-span-6 pass-fade-copy space-y-4" id="passGuideCopy">
+<span class="inline-block px-2.5 py-1 rounded-md bg-brand-redSoft text-brand-red text-[11px] font-bold uppercase tracking-wider" id="passGuideKicker">
+                LANGKAH PERTAMA · MEMBUKA KUNCI KATUP
+              </span>
+<h3 class="font-display font-bold text-[20px] sm:text-[28px] leading-[1.22] text-brand-ink" id="passGuideTitle">
+<span class="text-brand-red">P</span>ull — Tarik Pin Pengaman
+              </h3>
+<p class="text-[14px] sm:text-[15.5px] text-brand-body leading-[1.65]" id="passGuideDesc">
+                Pegang tabung APAR dalam posisi tegak, lalu tarik <strong>pin pengaman</strong> di bagian atas katup hingga segel plastiknya terlepas. Pastikan tangan Anda tidak meremas tuas atas saat mencabut pin agar pin tidak terjepit dan mudah keluar.
+              </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="edu-subcard p-3.5">
+<span class="block text-[10.5px] font-bold uppercase tracking-wider text-brand-navy">TINDAKAN UTAMA</span>
+<strong class="block text-[13.5px] sm:text-[14px] font-bold text-brand-ink mt-1" id="passGuideAction">
+                    Cabut pin pengunci dari leher katup
+                  </strong>
+</div>
+<div class="rounded-[12px] bg-amber-50 border border-amber-200 p-3.5">
+<span class="block text-[10.5px] font-bold uppercase tracking-wider text-amber-900">HAL YANG DIHINDARI</span>
+<strong class="block text-[13.5px] sm:text-[14px] font-bold text-amber-950 mt-1" id="passGuideAvoid">
+                    Jangan meremas tuas saat menarik pin
+                  </strong>
+</div>
+</div>
+<!-- Tombol Navigasi Sebelumnya & Berikutnya -->
+<div class="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-brand-hairline">
+<button class="px-4 h-[40px] rounded-lg bg-white hover:bg-brand-navyTint border border-brand-hairline text-brand-ink text-[13.5px] font-bold inline-flex items-center gap-1.5 transition-all disabled:opacity-35 disabled:pointer-events-none" disabled="" id="btnPassPrev" type="button">
+<span aria-hidden="true">←</span>
+<span>Sebelumnya</span>
+</button>
+<span class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[12.5px] font-bold" id="passCompleteTag">
+                  Seluruh Langkah P.A.S.S. Selesai ✓
+                </span>
+<button class="px-4 h-[40px] rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-[13.5px] font-bold inline-flex items-center gap-1.5 transition-all" id="btnPassNext" type="button">
+<span>Langkah Berikutnya</span>
+<span aria-hidden="true">→</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         7. INFORMASI KESELAMATAN DAN KONDISI DARURAT
+         ====================================================================== -->
+<section class="py-10 sm:py-16 bg-brand-navyTint/55" id="keselamatan-darurat">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 space-y-6 sm:space-y-8">
+<div class="max-w-[780px] reveal-block">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.11em] text-brand-red">
+              BAGIAN 06 · BATAS AMAN &amp; KONTAK DARURAT
+            </span>
+
+</div>
+<h2 class="font-display font-bold text-[22px] sm:text-[34px] lg:text-[38px] leading-[1.18] tracking-[-0.02em] text-brand-ink">
+            Informasi Keselamatan dan Kondisi Darurat
+          </h2>
+<p class="text-[14.5px] sm:text-[16px] text-brand-body leading-[1.65] mt-2.5">
+            Sebagai penutup panduan belajar, ingat selalu bahwa keselamatan jiwa adalah prioritas tertinggi. Kenali tanda bahaya untuk segera mengevakuasi diri dan hubungi petugas darurat.
+          </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+<!-- Kolom Kiri: Peringatan Keselamatan Wajib -->
+<div class="lg:col-span-7 edu-card p-4 sm:p-7 border-t-4 border-t-brand-red reveal-block flex flex-col justify-between space-y-5">
+<div class="space-y-3.5">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-redSoft text-brand-red text-[11px] font-bold uppercase tracking-wider">
+                PERINGATAN KESELAMATAN PENTING
+              </span>
+<h3 class="font-display font-bold text-[19px] sm:text-[24px] leading-[1.26] text-brand-ink">
+                APAR hanya untuk api tahap awal dalam kondisi yang masih aman.
+              </h3>
+<p class="text-[14px] sm:text-[15px] text-brand-body leading-[1.65]">
+                Jika api cepat membesar, asap pekat mulai memenuhi ruangan, suhu terasa menyengat, atau jalur keluar terancam, <strong>jangan memaksakan diri memadamkan api</strong>. Segera lakukan evakuasi menuju titik kumpul aman dan beri tahu guru, petugas gedung, atau orang dewasa.
+              </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+<div class="edu-subcard p-3.5 flex items-start gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-brand-navy text-white text-[12px] font-bold grid place-items-center shrink-0 mt-0.5">1</span>
+<div>
+<strong class="block text-[13.5px] sm:text-[14px] font-bold text-brand-ink mb-0.5">Waspadai Asap &amp; Arah Angin</strong>
+<p class="text-[12.5px] sm:text-[13px] text-brand-body leading-[1.5] m-0">
+                      Berdirilah membelakangi arah angin agar asap dan serbuk tidak berbalik ke wajah dan mengurangi jarak pandang.
+                    </p>
+</div>
+</div>
+<div class="edu-subcard p-3.5 flex items-start gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-brand-navy text-white text-[12px] font-bold grid place-items-center shrink-0 mt-0.5">2</span>
+<div>
+<strong class="block text-[13.5px] sm:text-[14px] font-bold text-brand-ink mb-0.5">Pintu Keluar di Belakang</strong>
+<p class="text-[12.5px] sm:text-[13px] text-brand-body leading-[1.5] m-0">
+                      Pastikan jalur evakuasi selalu berada di belakang punggung Anda agar akses keluar tidak pernah terhalang api.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Disclaimer Edukasi Simulasi (Solid Border, Zero Glow) -->
+<div class="clean-textbox-accent p-3.5 sm:p-4">
+<p class="text-[12.5px] sm:text-[13.5px] text-brand-navy leading-[1.55] m-0">
+<strong>Catatan Edukasi:</strong> Simulasi pada halaman ini merupakan media pembelajaran visual untuk mengenal prinsip kerja APAR dan <strong>bukan pengganti pelatihan praktik langsung</strong>. Penanganan kebakaran nyata hanya dilakukan oleh petugas terlatih ketika situasi aman.
+              </p>
+</div>
+</div>
+<!-- Kolom Kanan: Nomor Layanan Darurat (Hanya Angka & Tombol Salin/Copy) -->
+<div class="lg:col-span-5 edu-card p-4 sm:p-7 reveal-block flex flex-col justify-between space-y-5">
+<div class="space-y-3.5">
+<div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-hairline">
+<div>
+<span class="text-[11px] font-bold uppercase tracking-[0.08em] text-brand-muted block">LAYANAN DARURAT INDONESIA</span>
+<h3 class="font-display font-bold text-[18px] sm:text-[20px] text-brand-ink mt-0.5">Nomor Bantuan Darurat</h3>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-brand-navyTint border border-brand-navyBorder text-brand-navy text-[11px] font-bold">
+                  SIMPAN KONTAK
+                </span>
+</div>
+<p class="text-[13.5px] sm:text-[14.5px] text-brand-body leading-[1.6]">
+                Salin nomor di bawah ini untuk menghubungi petugas pemadam kebakaran atau pusat layanan darurat setempat saat terjadi kebakaran.
+              </p>
+<!-- Kartu Nomor 113 -->
+<div class="rounded-[12px] bg-brand-redSoft/70 border border-brand-red/20 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+<div>
+<span class="text-[12px] font-bold text-brand-red block">Pemadam Kebakaran (Damkar)</span>
+<span class="font-display font-extrabold text-[30px] sm:text-[34px] tracking-[-0.03em] text-brand-ink leading-none mt-1 block">113</span>
+</div>
+<button class="copy-emergency-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white px-4 h-[40px] sm:h-[42px] text-[13.5px] font-bold transition-all" data-copy-num="113" type="button">
+<svg aria-hidden="true" fill="none" height="15" viewbox="0 0 24 24" width="15">
+<rect height="13" rx="2" stroke="currentColor" stroke-width="2" width="13" x="9" y="9"></rect>
+<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"></path>
+</svg>
+<span>Salin</span>
+</button>
+</div>
+<!-- Kartu Nomor 112 -->
+<div class="rounded-[12px] bg-brand-navyTint border border-brand-navyBorder p-3.5 sm:p-4 flex items-center justify-between gap-3">
+<div>
+<span class="text-[12px] font-bold text-brand-navy block">Layanan Darurat Terpadu 112*</span>
+<span class="font-display font-extrabold text-[30px] sm:text-[34px] tracking-[-0.03em] text-brand-ink leading-none mt-1 block">112</span>
+</div>
+<button class="copy-emergency-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-navy hover:bg-brand-navyDark text-white px-4 h-[40px] sm:h-[42px] text-[13.5px] font-bold transition-all" data-copy-num="112" type="button">
+<svg aria-hidden="true" fill="none" height="15" viewbox="0 0 24 24" width="15">
+<rect height="13" rx="2" stroke="currentColor" stroke-width="2" width="13" x="9" y="9"></rect>
+<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"></path>
+</svg>
+<span>Salin</span>
+</button>
+</div>
+</div>
+<div class="pt-3 border-t border-brand-hairline text-[12px] sm:text-[12.5px] text-brand-muted leading-[1.55]">
+<strong>*Informasi Pelaporan:</strong> Saat menghubungi petugas, sebutkan <strong>alamat lengkap lokasi</strong>, patokan gedung/sekolah terdekat, dan benda yang terbakar. Layanan 112 tersedia di wilayah yang telah mengoperasikannya.
+            </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+<footer class="bg-brand-navy text-white py-7 sm:py-8">
+<div class="max-w-[1170px] mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+<div>
+<span class="font-display font-extrabold text-[17px] sm:text-[18px] tracking-[-0.02em]">
+          APAR<span class="text-brand-sky">.EDU</span>
+</span>
+<p class="text-[12.5px] sm:text-[13.5px] text-white/80 mt-1 m-0">
+          Media Edukasi Interaktif Keselamatan Kebakaran untuk Pelajar dan Masyarakat Umum.
+        </p>
+</div>
+<div class="text-[12px] sm:text-[13px] text-white/75">
+        Akses Cepat QR Code · Simulasi 3D &amp; Panduan P.A.S.S.
+      </div>
+</div>
+</footer>
+<!-- Toast Notification (Solid, Zero Glow) -->
+<div aria-live="polite" class="fixed bottom-4 right-4 z-[10000] hidden bg-brand-ink text-white text-[13px] font-medium px-4 py-3 rounded-lg shadow-elevated border border-white/15 max-w-[90vw]" id="toastNotice" role="status"></div>
+<!-- ========================================================================
+       JAVASCRIPT:
+       1. Mobile Navigation Drawer & Fullscreen Toggle
+       2. Scroll Reveal & Stagger IntersectionObserver
+       3. Hero Three.js 3D Simulation Studio (P.A.S.S. Semi-Automatic)
+       4. Section 02 Interactive 3D Anatomy Explorer + Callout Pins
+       5. Interactive Segitiga Api, Fire Class Quick Quiz, & P.A.S.S. Guide
+       6. Reliable Clipboard Copy for Emergency Numbers
+       ======================================================================== -->
+<script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         0. TOAST HELPER
+         ---------------------------------------------------------------------- */
+      let toastTimeout = 0;
+      function showToast(msg) {
+        const el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 3000);
+      }
+
+      /* ----------------------------------------------------------------------
+         1. MOBILE NAVIGATION DRAWER & FULLSCREEN
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        if (!mobileNavDrawer || !mobileMenuBtn) return;
+        mobileNavDrawer.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const fullscreenLabel = document.getElementById('fullscreenLabel');
+      if (fullscreenBtn) {
+        fullscreenBtn.addEventListener('click', async () => {
+          try {
+            if (!document.fullscreenElement) {
+              await document.documentElement.requestFullscreen();
+              if (fullscreenLabel) fullscreenLabel.textContent = 'Keluar Layar Penuh';
+            } else {
+              await document.exitFullscreen();
+              if (fullscreenLabel) fullscreenLabel.textContent = 'Layar Penuh';
+            }
+          } catch (_) {
+            showToast('Mode layar penuh tidak didukung pada jendela pratinjau ini.');
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. SMOOTH SCROLL REVEAL & STAGGER ANIMATION
+         ---------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: '0px 0px -20px 0px',
+        }
+      );
+
+      document.querySelectorAll('.reveal-block, .reveal-media, .stagger-grid').forEach((el) => {
+        revealObserver.observe(el);
+      });
+
+      /* ----------------------------------------------------------------------
+         SHARED PROCEDURAL TEXTURE GENERATORS FOR 3D MODELS
+         ---------------------------------------------------------------------- */
+      function createTankLabelTexture() {
+        const c = document.createElement('canvas');
+        c.width = 1024;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#E30613';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(300, 40, 424, 432, 18);
+        ctx.fill();
+
+        ctx.fillStyle = '#0F2A44';
+        ctx.fillRect(300, 40, 424, 72);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 34px Inter, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('APAR · POWDER ABC', 512, 87);
+
+        ctx.fillStyle = '#E30613';
+        ctx.font = 'bold 21px Roboto, Arial, sans-serif';
+        ctx.fillText('SERBUK KIMIA KERING · 3.5 KG', 512, 146);
+
+        const classes = [
+          { letter: 'A', label: 'PADAT', x: 382 },
+          { letter: 'B', label: 'CAIR', x: 512 },
+          { letter: 'C', label: 'LISTRIK', x: 642 },
+        ];
+        classes.forEach((item) => {
+          ctx.fillStyle = '#23252D';
+          ctx.beginPath();
+          ctx.roundRect(item.x - 44, 174, 88, 86, 14);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 40px Inter, Arial, sans-serif';
+          ctx.fillText(item.letter, item.x, 226);
+
+          ctx.font = 'bold 13px Roboto, Arial, sans-serif';
+          ctx.fillStyle = '#C9D9E8';
+          ctx.fillText(item.label, item.x, 248);
+        });
+
+        ctx.fillStyle = '#0F2A44';
+        ctx.font = 'bold 21px Inter, Arial, sans-serif';
+        ctx.fillText('CARA PENGGUNAAN (P.A.S.S.)', 512, 304);
+
+        ctx.font = '500 17px Roboto, Arial, sans-serif';
+        ctx.fillStyle = '#3D4E5F';
+        ctx.fillText('1. PULL — Tarik Pin Pengaman', 512, 338);
+        ctx.fillText('2. AIM — Arahkan ke Pangkal Api', 512, 366);
+        ctx.fillText('3. SQUEEZE — Tekan Tuas Penuh', 512, 394);
+        ctx.fillText('4. SWEEP — Sapukan Kiri & Kanan', 512, 422);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createGaugeTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(128, 128, 124, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.lineWidth = 24;
+        ctx.strokeStyle = '#E30613';
+        ctx.beginPath();
+        ctx.arc(128, 128, 86, Math.PI * 0.75, Math.PI * 1.32);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#16A34A';
+        ctx.beginPath();
+        ctx.arc(128, 128, 86, Math.PI * 1.32, Math.PI * 1.68);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#E30613';
+        ctx.beginPath();
+        ctx.arc(128, 128, 86, Math.PI * 1.68, Math.PI * 2.25);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#23252D';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(128, 146);
+        ctx.lineTo(128, 44);
+        ctx.stroke();
+
+        ctx.fillStyle = '#23252D';
+        ctx.beginPath();
+        ctx.arc(128, 128, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createContactShadowTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+        grad.addColorStop(0, 'rgba(15, 42, 68, 0.32)');
+        grad.addColorStop(0.55, 'rgba(15, 42, 68, 0.12)');
+        grad.addColorStop(1, 'rgba(15, 42, 68, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. HERO 3D SIMULATION STUDIO (P.A.S.S. SEMI-AUTOMATIC DEMONSTRATION)
+         ---------------------------------------------------------------------- */
+      function initHeroSimulation3D() {
+        const viewport = document.getElementById('apar3dViewport');
+        const canvas = document.getElementById('apar3dCanvas');
+        if (!viewport || !canvas || typeof THREE === 'undefined') return;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xedf3f9);
+        scene.fog = new THREE.FogExp2(0xedf3f9, 0.025);
+
+        let isCompactScene = viewport.clientWidth < 640;
+        const camera = new THREE.PerspectiveCamera(
+          isCompactScene ? 45 : 38,
+          viewport.clientWidth / viewport.clientHeight,
+          0.1,
+          100
+        );
+        const DEFAULT_CAM_POS = new THREE.Vector3(0.1, isCompactScene ? 2.25 : 2.05, isCompactScene ? 10.2 : 8.6);
+        const DEFAULT_TARGET = new THREE.Vector3(0.0, 0.25, 0.0);
+        camera.position.copy(DEFAULT_CAM_POS);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          powerPreference: 'high-performance',
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompactScene ? 1.4 : 1.8));
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        let controls = null;
+        if (typeof THREE.OrbitControls === 'function') {
+          controls = new THREE.OrbitControls(camera, renderer.domElement);
+          controls.target.copy(DEFAULT_TARGET);
+          controls.enableDamping = true;
+          controls.dampingFactor = 0.065;
+          controls.rotateSpeed = 0.8;
+          controls.zoomSpeed = 0.85;
+          controls.enablePan = false;
+          controls.minDistance = isCompactScene ? 5.2 : 4.2;
+          controls.maxDistance = isCompactScene ? 15.0 : 13.5;
+          controls.minPolarAngle = 0.16;
+          controls.maxPolarAngle = Math.PI * 0.475;
+          controls.touches = {
+            ONE: THREE.TOUCH.ROTATE,
+            TWO: THREE.TOUCH.DOLLY_PAN,
+          };
+          controls.update();
+        }
+
+        // Studio Lights
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0xc9d9e8, 0.92);
+        hemiLight.position.set(0, 10, 0);
+        scene.add(hemiLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+        dirLight.position.set(4.5, 8.5, 6.0);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.camera.near = 1;
+        dirLight.shadow.camera.far = 24;
+        const d = 5.5;
+        dirLight.shadow.camera.left = -d;
+        dirLight.shadow.camera.right = d;
+        dirLight.shadow.camera.top = d;
+        dirLight.shadow.camera.bottom = -d;
+        dirLight.shadow.bias = -0.0005;
+        scene.add(dirLight);
+
+        const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.38);
+        fillLight.position.set(-5, 4, -5);
+        scene.add(fillLight);
+
+        const firePointLight = new THREE.PointLight(0xff6b1a, 2.0, 7.2);
+        firePointLight.position.set(2.15, 0.85, 0.0);
+        scene.add(firePointLight);
+
+        function createConcreteFloorTextures() {
+          const size = 512;
+          const colorCanvas = document.createElement('canvas');
+          colorCanvas.width = size;
+          colorCanvas.height = size;
+          const ctx = colorCanvas.getContext('2d');
+
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(0, 0, size, size);
+
+          for (let i = 0; i < 2800; i++) {
+            const x = Math.random() * size;
+            const y = Math.random() * size;
+            const r = 0.5 + Math.random() * 1.7;
+            ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.2)' : 'rgba(15,42,68,0.04)';
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.strokeStyle = 'rgba(15, 42, 68, 0.065)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(1, 1, size - 2, size - 2);
+          ctx.beginPath();
+          ctx.moveTo(size / 2, 0);
+          ctx.lineTo(size / 2, size);
+          ctx.moveTo(0, size / 2);
+          ctx.lineTo(size, size / 2);
+          ctx.stroke();
+
+          const mapTex = new THREE.CanvasTexture(colorCanvas);
+          mapTex.wrapS = THREE.RepeatWrapping;
+          mapTex.wrapT = THREE.RepeatWrapping;
+          mapTex.repeat.set(7, 7);
+          mapTex.encoding = THREE.sRGBEncoding;
+          return mapTex;
+        }
+
+        function createDrumTexture() {
+          const c = document.createElement('canvas');
+          c.width = 512;
+          c.height = 512;
+          const ctx = c.getContext('2d');
+
+          const grad = ctx.createLinearGradient(0, 0, 0, 512);
+          grad.addColorStop(0, '#1E293B');
+          grad.addColorStop(0.5, '#334155');
+          grad.addColorStop(1, '#0F172A');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          ctx.fillStyle = '#F59E0B';
+          ctx.fillRect(0, 208, 512, 58);
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = 'bold 24px Inter, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('SIMULASI TITIK API', 256, 245);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function createSoftCloudTexture(isSmoke) {
+          const c = document.createElement('canvas');
+          c.width = 128;
+          c.height = 128;
+          const ctx = c.getContext('2d');
+
+          const puffs = isSmoke
+            ? [
+                { x: 64, y: 66, r: 48, a: 0.78 },
+                { x: 43, y: 52, r: 36, a: 0.62 },
+                { x: 84, y: 55, r: 35, a: 0.64 },
+                { x: 59, y: 82, r: 34, a: 0.56 },
+                { x: 70, y: 38, r: 26, a: 0.40 },
+              ]
+            : [
+                { x: 64, y: 64, r: 48, a: 0.95 },
+                { x: 48, y: 56, r: 34, a: 0.72 },
+                { x: 80, y: 60, r: 32, a: 0.72 },
+                { x: 62, y: 78, r: 30, a: 0.65 },
+              ];
+
+          puffs.forEach((p) => {
+            const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.r);
+            if (isSmoke) {
+              g.addColorStop(0, `rgba(71, 85, 105, ${p.a})`);
+              g.addColorStop(0.55, `rgba(100, 116, 139, ${p.a * 0.45})`);
+              g.addColorStop(1, 'rgba(100, 116, 139, 0)');
+            } else {
+              g.addColorStop(0, `rgba(255, 255, 255, ${p.a})`);
+              g.addColorStop(0.55, `rgba(248, 250, 252, ${p.a * 0.65})`);
+              g.addColorStop(1, 'rgba(248, 250, 252, 0)');
+            }
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          return new THREE.CanvasTexture(c);
+        }
+
+        // Floor & Perimeter Rings
+        const FLOOR_Y = -1.45;
+        const floorMesh = new THREE.Mesh(
+          new THREE.CircleGeometry(24, 64),
+          new THREE.MeshStandardMaterial({
+            map: createConcreteFloorTextures(),
+            roughness: 0.86,
+            metalness: 0.04,
+          })
+        );
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.y = FLOOR_Y;
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        const hazardRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.18, 1.26, 48),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+        );
+        hazardRing.rotation.x = -Math.PI / 2;
+        hazardRing.position.set(2.15, FLOOR_Y + 0.004, 0);
+        scene.add(hazardRing);
+
+        const safeStandRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.05, 1.11, 48),
+          new THREE.MeshBasicMaterial({ color: 0x326ba1, side: THREE.DoubleSide })
+        );
+        safeStandRing.rotation.x = -Math.PI / 2;
+        safeStandRing.position.set(-2.25, FLOOR_Y + 0.004, 0);
+        scene.add(safeStandRing);
+
+        const contactShadowTex = createContactShadowTexture();
+        const aparContactShadow = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.1, 2.1),
+          new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false })
+        );
+        aparContactShadow.rotation.x = -Math.PI / 2;
+        aparContactShadow.position.set(-2.25, FLOOR_Y + 0.006, 0);
+        scene.add(aparContactShadow);
+
+        const drumContactShadow = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.2, 2.2),
+          new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false })
+        );
+        drumContactShadow.rotation.x = -Math.PI / 2;
+        drumContactShadow.position.set(2.15, FLOOR_Y + 0.006, 0);
+        scene.add(drumContactShadow);
+
+        // APAR 3D Model
+        const aparGroup = new THREE.Group();
+        aparGroup.position.set(-2.25, 0, 0);
+        scene.add(aparGroup);
+
+        const redCylinderMat = new THREE.MeshStandardMaterial({
+          color: 0xe30613,
+          metalness: 0.34,
+          roughness: 0.25,
+          transparent: true,
+          opacity: 1.0,
+        });
+
+        const labelMat = new THREE.MeshStandardMaterial({
+          map: createTankLabelTexture(),
+          metalness: 0.14,
+          roughness: 0.42,
+          transparent: true,
+          opacity: 1.0,
+        });
+
+        const chromeMat = new THREE.MeshStandardMaterial({
+          color: 0xe4e4e7,
+          metalness: 0.82,
+          roughness: 0.2,
+        });
+
+        const rubberMat = new THREE.MeshStandardMaterial({
+          color: 0x1e2025,
+          metalness: 0.08,
+          roughness: 0.78,
+        });
+
+        const brassPinMat = new THREE.MeshStandardMaterial({
+          color: 0xfacc15,
+          metalness: 0.62,
+          roughness: 0.26,
+        });
+
+        const bodyCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 2.18, 48), redCylinderMat);
+        bodyCyl.position.y = -0.28;
+        bodyCyl.castShadow = true;
+        bodyCyl.receiveShadow = true;
+        aparGroup.add(bodyCyl);
+
+        const labelCyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.684, 0.684, 1.28, 48, 1, true),
+          labelMat
+        );
+        labelCyl.position.y = -0.28;
+        labelCyl.rotation.y = -Math.PI * 0.35;
+        aparGroup.add(labelCyl);
+
+        const domeTop = new THREE.Mesh(
+          new THREE.SphereGeometry(0.68, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+          redCylinderMat
+        );
+        domeTop.position.y = 0.81;
+        domeTop.castShadow = true;
+        aparGroup.add(domeTop);
+
+        const topWeldRing = new THREE.Mesh(new THREE.TorusGeometry(0.682, 0.014, 12, 48), redCylinderMat);
+        topWeldRing.rotation.x = Math.PI / 2;
+        topWeldRing.position.y = 0.81;
+        aparGroup.add(topWeldRing);
+
+        const baseSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.695, 0.705, 0.16, 48), rubberMat);
+        baseSkirt.position.y = -1.37;
+        baseSkirt.castShadow = true;
+        aparGroup.add(baseSkirt);
+
+        // X-Ray Internal Parts
+        const internalGroup = new THREE.Group();
+        internalGroup.visible = false;
+
+        const siphonTube = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.05, 2.42, 24),
+          new THREE.MeshStandardMaterial({ color: 0x326ba1, metalness: 0.25, roughness: 0.3 })
+        );
+        siphonTube.position.y = -0.02;
+        internalGroup.add(siphonTube);
+
+        const powderInside = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.6, 0.6, 1.35, 36),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.92, transparent: true, opacity: 0.92 })
+        );
+        powderInside.position.y = -0.62;
+        internalGroup.add(powderInside);
+
+        const gasZoneRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.022, 14, 36),
+          new THREE.MeshBasicMaterial({ color: 0x0f2a44 })
+        );
+        gasZoneRing.rotation.x = Math.PI / 2;
+        gasZoneRing.position.y = 0.55;
+        internalGroup.add(gasZoneRing);
+
+        aparGroup.add(internalGroup);
+
+        // Valve & Handles
+        const valveGroup = new THREE.Group();
+        valveGroup.position.y = 1.24;
+
+        const neckCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.22, 32), chromeMat);
+        neckCollar.castShadow = true;
+        valveGroup.add(neckCollar);
+
+        const valveBlock = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.32, 0.3), chromeMat);
+        valveBlock.position.y = 0.24;
+        valveBlock.castShadow = true;
+        valveGroup.add(valveBlock);
+
+        const carryHandle = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.058, 0.14), chromeMat);
+        carryHandle.position.set(-0.4, 0.24, 0);
+        carryHandle.rotation.z = -0.12;
+        carryHandle.castShadow = true;
+        valveGroup.add(carryHandle);
+
+        const upperLeverPivot = new THREE.Group();
+        upperLeverPivot.position.set(-0.06, 0.37, 0);
+        const upperLever = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.062, 0.145), chromeMat);
+        upperLever.position.set(-0.38, 0.13, 0);
+        upperLever.rotation.z = -0.32;
+        upperLever.castShadow = true;
+        upperLeverPivot.add(upperLever);
+        valveGroup.add(upperLeverPivot);
+
+        aparGroup.add(valveGroup);
+
+        // Safety Pin
+        const pinGroup = new THREE.Group();
+        pinGroup.position.set(0, 1.52, 0.11);
+
+        const pinShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.46, 16), brassPinMat);
+        pinShaft.rotation.z = Math.PI / 2;
+        pinGroup.add(pinShaft);
+
+        const pinRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.024, 16, 32), brassPinMat);
+        pinRing.position.set(-0.3, 0, 0);
+        pinGroup.add(pinRing);
+
+        aparGroup.add(pinGroup);
+
+        // Manometer
+        const gaugeGroup = new THREE.Group();
+        gaugeGroup.position.set(0, 1.48, 0.19);
+        const gaugeCase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.075, 28), chromeMat);
+        gaugeCase.rotation.x = Math.PI / 2;
+        gaugeGroup.add(gaugeCase);
+
+        const gaugeFace = new THREE.Mesh(
+          new THREE.CircleGeometry(0.116, 28),
+          new THREE.MeshBasicMaterial({ map: createGaugeTexture() })
+        );
+        gaugeFace.position.z = 0.04;
+        gaugeGroup.add(gaugeFace);
+        aparGroup.add(gaugeGroup);
+
+        // Hose & Nozzle
+        let hoseMesh = null;
+        const nozzleGroup = new THREE.Group();
+
+        const ferruleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.14, 20), chromeMat);
+        ferruleMesh.rotation.z = -Math.PI / 2;
+        ferruleMesh.position.x = -0.18;
+        nozzleGroup.add(ferruleMesh);
+
+        const nozzleCone = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.42, 24), rubberMat);
+        nozzleCone.rotation.z = -Math.PI / 2;
+        nozzleCone.castShadow = true;
+        nozzleGroup.add(nozzleCone);
+
+        aparGroup.add(nozzleGroup);
+        let nozzleTipLocal = new THREE.Vector3();
+
+        function updateHoseAndNozzle(aimProgress, sweepOffset) {
+          const restTip = new THREE.Vector3(0.84, -0.58, 0.24);
+          const restTarget = new THREE.Vector3(0.95, -1.25, 0.28);
+
+          const aimedTip = new THREE.Vector3(1.42, 0.42, 0.18 + sweepOffset * 0.26);
+          const aimedTarget = new THREE.Vector3(4.4, 0.12, sweepOffset * 0.62);
+
+          const tipPos = new THREE.Vector3().lerpVectors(restTip, aimedTip, aimProgress);
+          const targetPos = new THREE.Vector3().lerpVectors(restTarget, aimedTarget, aimProgress);
+
+          const p0 = new THREE.Vector3(0.15, 1.46, 0.02);
+          const p1 = new THREE.Vector3(
+            0.76 + aimProgress * 0.12,
+            1.28 - (1 - aimProgress) * 0.2,
+            0.08
+          );
+          const p2 = new THREE.Vector3(
+            0.88 + aimProgress * 0.22,
+            0.12 + aimProgress * 0.25,
+            0.18 + sweepOffset * 0.1
+          );
+
+          const curve = new THREE.CatmullRomCurve3([p0, p1, p2, tipPos]);
+          const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.056, 14, false);
+
+          if (hoseMesh) {
+            hoseMesh.geometry.dispose();
+            hoseMesh.geometry = tubeGeo;
+          } else {
+            hoseMesh = new THREE.Mesh(tubeGeo, rubberMat);
+            hoseMesh.castShadow = true;
+            aparGroup.add(hoseMesh);
+          }
+
+          nozzleGroup.position.copy(tipPos);
+          const dir = new THREE.Vector3().subVectors(targetPos, tipPos).normalize();
+          const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
+          nozzleGroup.quaternion.copy(quat);
+
+          nozzleTipLocal.copy(tipPos).addScaledVector(dir, 0.22);
+        }
+
+        updateHoseAndNozzle(0, 0);
+
+        // Burning Drum
+        const drumGroup = new THREE.Group();
+        drumGroup.position.set(2.15, -0.35, 0);
+        scene.add(drumGroup);
+
+        const drumMat = new THREE.MeshStandardMaterial({
+          map: createDrumTexture(),
+          metalness: 0.48,
+          roughness: 0.52,
+        });
+
+        const drumBody = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.66, 0.66, 1.72, 44, 1, true),
+          drumMat
+        );
+        drumBody.position.y = -0.24;
+        drumBody.castShadow = true;
+        drumBody.receiveShadow = true;
+        drumGroup.add(drumBody);
+
+        const ribMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.38 });
+        [-0.86, -0.28, 0.28, 0.61].forEach((ry) => {
+          const rib = new THREE.Mesh(new THREE.TorusGeometry(0.666, 0.026, 12, 44), ribMat);
+          rib.rotation.x = Math.PI / 2;
+          rib.position.y = ry;
+          rib.castShadow = true;
+          drumGroup.add(rib);
+        });
+
+        const emberMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+        const emberBed = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 36), emberMat);
+        emberBed.position.y = 0.52;
+        drumGroup.add(emberBed);
+
+        const powderResidueMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.96,
+          metalness: 0.0,
+          transparent: true,
+          opacity: 0.0,
+        });
+        const powderResidueMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.626, 0.626, 0.095, 36),
+          powderResidueMat
+        );
+        powderResidueMesh.position.y = 0.535;
+        drumGroup.add(powderResidueMesh);
+
+        // Multi-Layer Flames
+        const flameGroup = new THREE.Group();
+        flameGroup.position.y = 0.56;
+        drumGroup.add(flameGroup);
+
+        const outerFlameMat = new THREE.MeshBasicMaterial({ color: 0xe30613, transparent: true, opacity: 0.84 });
+        const midFlameMat = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.9 });
+        const coreFlameMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.95 });
+
+        const flameLayers = [];
+        const flameSpecs = [
+          { r: 0.48, h: 1.42, x: 0.0, z: 0.0, mat: outerFlameMat, speed: 5.4, phase: 0.0 },
+          { r: 0.36, h: 1.22, x: -0.16, z: 0.12, mat: midFlameMat, speed: 6.7, phase: 1.1 },
+          { r: 0.35, h: 1.16, x: 0.17, z: -0.1, mat: midFlameMat, speed: 6.1, phase: 2.3 },
+          { r: 0.25, h: 0.95, x: -0.05, z: -0.14, mat: midFlameMat, speed: 7.0, phase: 3.1 },
+          { r: 0.24, h: 0.86, x: 0.02, z: 0.03, mat: coreFlameMat, speed: 7.8, phase: 0.6 },
+        ];
+
+        flameSpecs.forEach((spec) => {
+          const geo = new THREE.ConeGeometry(spec.r, spec.h, 22);
+          geo.translate(0, spec.h / 2, 0);
+          const mesh = new THREE.Mesh(geo, spec.mat);
+          mesh.position.set(spec.x, 0, spec.z);
+          flameGroup.add(mesh);
+          flameLayers.push({ mesh, speed: spec.speed, phase: spec.phase });
+        });
+
+        // Wispy Smoke
+        const smokeCount = 104;
+        const smokePositions = new Float32Array(smokeCount * 3);
+        const smokeParticles = [];
+        for (let i = 0; i < smokeCount; i++) {
+          smokePositions[i * 3] = (Math.random() - 0.5) * 0.62;
+          smokePositions[i * 3 + 1] = 0.55 + Math.random() * 1.85;
+          smokePositions[i * 3 + 2] = (Math.random() - 0.5) * 0.62;
+          smokeParticles.push({
+            vy: 0.009 + Math.random() * 0.012,
+            vx: (Math.random() - 0.5) * 0.006,
+            vz: (Math.random() - 0.5) * 0.006,
+            life: Math.random(),
+          });
+        }
+        const smokeGeo = new THREE.BufferGeometry();
+        smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
+        const smokeMat = new THREE.PointsMaterial({
+          map: createSoftCloudTexture(true),
+          size: 0.68,
+          transparent: true,
+          opacity: 0.56,
+          depthWrite: false,
+        });
+        const smokePoints = new THREE.Points(smokeGeo, smokeMat);
+        drumGroup.add(smokePoints);
+
+        // White Powder Spray Jet
+        const powderCount = 200;
+        const powderPositions = new Float32Array(powderCount * 3);
+        const powderParticles = [];
+        for (let i = 0; i < powderCount; i++) {
+          powderParticles.push({
+            spreadY: (Math.random() - 0.5) * 0.055,
+            spreadZ: (Math.random() - 0.5) * 0.06,
+            speed: 0.14 + Math.random() * 0.08,
+            life: Math.random(),
+          });
+        }
+        const powderGeo = new THREE.BufferGeometry();
+        powderGeo.setAttribute('position', new THREE.BufferAttribute(powderPositions, 3));
+        const powderMat = new THREE.PointsMaterial({
+          color: 0xffffff,
+          map: createSoftCloudTexture(false),
+          size: 0.34,
+          transparent: true,
+          opacity: 0.92,
+          depthWrite: false,
+        });
+        const powderSprayPoints = new THREE.Points(powderGeo, powderMat);
+        powderSprayPoints.visible = false;
+        aparGroup.add(powderSprayPoints);
+
+        // Simulation Timeline Controls
+        const TOTAL_SIM_DURATION = 15.5;
+        let simState = 'idle';
+        let simTime = 0.0;
+        let xrayEnabled = false;
+
+        const btnStartSim = document.getElementById('btnStartSim');
+        const btnStartLabel = document.getElementById('btnStartLabel');
+        const btnPauseSim = document.getElementById('btnPauseSim');
+        const btnPauseLabel = document.getElementById('btnPauseLabel');
+        const btnReplaySim = document.getElementById('btnReplaySim');
+        const btnResetSim = document.getElementById('btnResetSim');
+
+        const simStatusBadge = document.getElementById('simStatusBadge');
+        const simStatusDot = document.getElementById('simStatusDot');
+        const simStatusText = document.getElementById('simStatusText');
+        const simStageTag = document.getElementById('simStageTag');
+        const simProgressBar = document.getElementById('simProgressBar');
+        const simProgressPercent = document.getElementById('simProgressPercent');
+        const simLiveHeading = document.getElementById('simLiveHeading');
+        const simLiveDesc = document.getElementById('simLiveDesc');
+        const simExtinguishedBanner = document.getElementById('simExtinguishedBanner');
+        const stepPills = document.querySelectorAll('.sim-step-pill');
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function clamp01(v) {
+          return Math.max(0, Math.min(1, v));
+        }
+
+        function syncSimulationFrame(t) {
+          const pct = Math.round(clamp01(t / TOTAL_SIM_DURATION) * 100);
+          simProgressBar.style.width = `${pct}%`;
+
+          // 1. PULL
+          const pullRaw = clamp01(t / 2.4);
+          const pullEase = easeInOutCubic(pullRaw);
+          pinGroup.position.x = -0.62 * pullEase;
+          pinGroup.visible = pullRaw < 0.98 || simState === 'idle';
+
+          // 2. AIM
+          const aimRaw = clamp01((t - 2.8) / 2.8);
+          const aimEase = easeInOutCubic(aimRaw);
+
+          // 3. SQUEEZE
+          const isSqueezing = t >= 5.8 && t < 13.8 && (simState === 'running' || simState === 'paused');
+          upperLeverPivot.rotation.z = isSqueezing ? 0.22 : 0;
+          powderSprayPoints.visible = isSqueezing;
+
+          // 4. SWEEP
+          let sweepOffset = 0;
+          if (t >= 8.0 && t <= 13.6) {
+            const sweepPhase = ((t - 8.0) / 5.6) * Math.PI * 3.5;
+            sweepOffset = Math.sin(sweepPhase) * 0.85;
+          } else if (t > 13.6 && t < 14.5) {
+            const returnEase = easeInOutCubic(clamp01((t - 13.6) / 0.9));
+            updateHoseAndNozzle(1 - returnEase, 0);
+          }
+
+          if (t <= 13.6) {
+            updateHoseAndNozzle(aimEase, sweepOffset);
+          }
+
+          const extinguishProgress = clamp01((t - 5.8) / 7.6);
+          const fireIntensity = 1.0 - easeInOutCubic(extinguishProgress);
+          const powderCoverage = easeInOutCubic(extinguishProgress);
+
+          powderResidueMat.opacity = powderCoverage * 0.95;
+          const emberCol = new THREE.Color(0xf97316).lerp(new THREE.Color(0xf1f5f9), powderCoverage);
+          emberMat.color.copy(emberCol);
+
+          let activeStepIndex = -1;
+          if (simState === 'idle' && t === 0) {
+            simProgressPercent.textContent = '0% · Siap Dimulai';
+            simStageTag.textContent = 'Mode: Siaga';
+            simLiveHeading.textContent = 'Tekan “Mulai Simulasi” untuk melihat demonstrasi.';
+            simLiveDesc.innerHTML =
+              'Model akan memperagakan urutan <strong>Pull</strong>, <strong>Aim</strong>, <strong>Squeeze</strong>, dan <strong>Sweep</strong> secara otomatis. Kamera 3D tetap dapat diputar dan diperbesar.';
+          } else if (t < 2.8) {
+            activeStepIndex = 0;
+            simProgressPercent.textContent = `${pct}% · Tahap 1 dari 4`;
+            simStageTag.textContent = 'Tahap 1: PULL';
+            simLiveHeading.textContent = '1. PULL — Menarik Pin Pengaman';
+            simLiveDesc.innerHTML =
+              'Pin pengaman kuning ditarik keluar dari leher katup sehingga kunci pengaman terbuka dan tuas siap ditekan.';
+          } else if (t < 5.8) {
+            activeStepIndex = 1;
+            simProgressPercent.textContent = `${pct}% · Tahap 2 dari 4`;
+            simStageTag.textContent = 'Tahap 2: AIM';
+            simLiveHeading.textContent = '2. AIM — Mengarahkan Nozzle ke Pangkal Api';
+            simLiveDesc.innerHTML =
+              'Selang karet dan corong <em>nozzle</em> diarahkan tepat ke <strong>dasar atau pangkal api</strong> pada tong, bukan ke bagian atas lidah api.';
+          } else if (t < 8.0) {
+            activeStepIndex = 2;
+            simProgressPercent.textContent = `${pct}% · Tahap 3 dari 4`;
+            simStageTag.textContent = 'Tahap 3: SQUEEZE';
+            simLiveHeading.textContent = '3. SQUEEZE — Menekan Tuas Katup Penuh';
+            simLiveDesc.innerHTML =
+              'Tuas katup atas ditekan penuh sehingga gas pendorong menyemprotkan <strong>serbuk kimia putih</strong> bertekanan menuju sumber api.';
+          } else if (t < 14.2) {
+            activeStepIndex = 3;
+            simProgressPercent.textContent = `${pct}% · Tahap 4 dari 4`;
+            simStageTag.textContent = 'Tahap 4: SWEEP';
+            simLiveHeading.textContent = '4. SWEEP — Menyapu Pangkal Api Kiri dan Kanan';
+            simLiveDesc.innerHTML =
+              'Nozzle digerakkan menyapu sisi ke sisi di pangkal tong api agar lapisan serbuk putih menutup permukaan dan memutus oksigen.';
+          } else {
+            activeStepIndex = 4;
+            simProgressPercent.textContent = '100% · Demonstrasi Selesai';
+            simStageTag.textContent = 'Selesai · Api Padam';
+            simLiveHeading.textContent = 'Demonstrasi P.A.S.S. Selesai — Api Padam';
+            simLiveDesc.innerHTML =
+              'Serbuk kimia putih telah menyelimuti seluruh sumber api sehingga oksigen terputus. Lanjutkan membaca <strong>Bagian 01–06</strong> di bawah untuk memahami detail komponen dan aturan keselamatannya.';
+          }
+
+          // Clean non-glowing step pill highlight (solid border only, zero ring glow)
+          stepPills.forEach((pill, idx) => {
+            const stateSpan = pill.querySelector('.sim-step-state');
+            pill.style.borderWidth = '1px';
+            pill.style.borderColor = '#D5DEE7';
+            pill.style.backgroundColor = '#FFFFFF';
+
+            if (activeStepIndex === 4 || idx < activeStepIndex) {
+              pill.style.borderColor = '#86EFAC';
+              pill.style.backgroundColor = '#F0FDF4';
+              if (stateSpan) {
+                stateSpan.textContent = 'Selesai ✓';
+                stateSpan.style.color = '#15803D';
+                stateSpan.style.fontWeight = '700';
+              }
+            } else if (idx === activeStepIndex) {
+              pill.style.borderWidth = '2px';
+              pill.style.borderColor = '#E30613';
+              pill.style.backgroundColor = '#FFF8F8';
+              if (stateSpan) {
+                stateSpan.textContent = 'Aktif';
+                stateSpan.style.color = '#E30613';
+                stateSpan.style.fontWeight = '700';
+              }
+            } else if (stateSpan) {
+              stateSpan.textContent = 'Menunggu';
+              stateSpan.style.color = '#6B7888';
+              stateSpan.style.fontWeight = '500';
+            }
+          });
+
+          if (fireIntensity > 0.01) {
+            simExtinguishedBanner.classList.add('hidden');
+            simStatusBadge.className = 'sim-status-badge';
+            simStatusDot.className = 'sim-status-dot';
+            const firePct = Math.round(fireIntensity * 100);
+            simStatusText.textContent =
+              firePct < 100 ? `Memadamkan Api · Intensitas ${firePct}%` : 'Siap Simulasi · Api Menyala di Tong';
+          } else {
+            simExtinguishedBanner.classList.remove('hidden');
+            simStatusBadge.className = 'sim-status-badge sim-status-success';
+            simStatusDot.className = 'sim-status-dot sim-status-dot-success';
+            simStatusText.textContent = 'Api Padam Tertutup Serbuk Putih ✓';
+          }
+
+          return { fireIntensity, isSqueezing };
+        }
+
+        function updateControlButtons() {
+          if (simState === 'idle') {
+            btnStartSim.disabled = false;
+            btnStartLabel.textContent = 'Mulai Simulasi';
+            btnPauseSim.disabled = true;
+            btnPauseLabel.textContent = 'Pause';
+          } else if (simState === 'running') {
+            btnStartSim.disabled = true;
+            btnStartLabel.textContent = 'Berjalan...';
+            btnPauseSim.disabled = false;
+            btnPauseLabel.textContent = 'Pause';
+          } else if (simState === 'paused') {
+            btnStartSim.disabled = false;
+            btnStartLabel.textContent = 'Lanjutkan';
+            btnPauseSim.disabled = true;
+            btnPauseLabel.textContent = 'Dijeda';
+          } else if (simState === 'completed') {
+            btnStartSim.disabled = true;
+            btnStartLabel.textContent = 'Selesai';
+            btnPauseSim.disabled = true;
+            btnPauseLabel.textContent = 'Pause';
+          }
+        }
+
+        btnStartSim.addEventListener('click', () => {
+          if (simState === 'idle' || simState === 'paused') {
+            simState = 'running';
+            updateControlButtons();
+          }
+        });
+
+        btnPauseSim.addEventListener('click', () => {
+          if (simState === 'running') {
+            simState = 'paused';
+            updateControlButtons();
+            showToast('Simulasi dijeda. Tekan "Lanjutkan" untuk meneruskan.');
+          }
+        });
+
+        btnReplaySim.addEventListener('click', () => {
+          simTime = 0.0;
+          simState = 'running';
+          syncSimulationFrame(simTime);
+          updateControlButtons();
+        });
+
+        btnResetSim.addEventListener('click', () => {
+          simTime = 0.0;
+          simState = 'idle';
+          syncSimulationFrame(0.0);
+          updateControlButtons();
+        });
+
+        const jumpTimestamps = [0.2, 3.0, 6.0, 8.4];
+        stepPills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const idx = Number(pill.dataset.simJump);
+            if (!Number.isNaN(idx) && jumpTimestamps[idx] !== undefined) {
+              simTime = jumpTimestamps[idx];
+              simState = 'running';
+              syncSimulationFrame(simTime);
+              updateControlButtons();
+            }
+          });
+        });
+
+        let desiredCameraPos = null;
+        let desiredTargetPos = null;
+
+        document.getElementById('btnZoomIn3d').addEventListener('click', () => {
+          if (!controls) return;
+          const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+          offset.setLength(Math.max(controls.minDistance, offset.length() * 0.82));
+          desiredCameraPos = new THREE.Vector3().addVectors(controls.target, offset);
+          desiredTargetPos = controls.target.clone();
+        });
+
+        document.getElementById('btnZoomOut3d').addEventListener('click', () => {
+          if (!controls) return;
+          const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+          offset.setLength(Math.min(controls.maxDistance, offset.length() * 1.22));
+          desiredCameraPos = new THREE.Vector3().addVectors(controls.target, offset);
+          desiredTargetPos = controls.target.clone();
+        });
+
+        document.getElementById('btnResetView3d').addEventListener('click', () => {
+          desiredCameraPos = DEFAULT_CAM_POS.clone();
+          desiredTargetPos = DEFAULT_TARGET.clone();
+        });
+
+        if (controls) {
+          controls.addEventListener('start', () => {
+            desiredCameraPos = null;
+            desiredTargetPos = null;
+          });
+        }
+
+        const btnXray3d = document.getElementById('btnXray3d');
+        btnXray3d.addEventListener('click', () => {
+          xrayEnabled = !xrayEnabled;
+          internalGroup.visible = xrayEnabled;
+          redCylinderMat.opacity = xrayEnabled ? 0.24 : 1.0;
+          labelMat.opacity = xrayEnabled ? 0.22 : 1.0;
+          btnXray3d.textContent = xrayEnabled ? 'Tutup X-Ray' : 'Isi Tabung (X-Ray)';
+          btnXray3d.setAttribute('aria-pressed', String(xrayEnabled));
+        });
+
+        function onWindowResize() {
+          if (!viewport.clientWidth || !viewport.clientHeight) return;
+          const compactNow = viewport.clientWidth < 640;
+          if (compactNow !== isCompactScene) {
+            isCompactScene = compactNow;
+            camera.fov = compactNow ? 45 : 38;
+            DEFAULT_CAM_POS.set(0.1, compactNow ? 2.25 : 2.05, compactNow ? 10.2 : 8.6);
+            camera.position.copy(DEFAULT_CAM_POS);
+            if (controls) {
+              controls.minDistance = compactNow ? 5.2 : 4.2;
+              controls.maxDistance = compactNow ? 15.0 : 13.5;
+              controls.target.copy(DEFAULT_TARGET);
+              controls.update();
+            }
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compactNow ? 1.4 : 1.8));
+          }
+          camera.aspect = viewport.clientWidth / viewport.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        }
+        window.addEventListener('resize', onWindowResize);
+
+        let isViewportVisible = true;
+        const viewportObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isViewportVisible = entry.isIntersecting;
+            });
+          },
+          { threshold: 0.05 }
+        );
+        viewportObserver.observe(viewport);
+
+        const clock = new THREE.Clock();
+        let currentFrameState = syncSimulationFrame(0.0);
+        updateControlButtons();
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const elapsed = clock.elapsedTime;
+
+          if (document.hidden || !isViewportVisible) return;
+
+          if (simState === 'running') {
+            simTime += dt;
+            if (simTime >= TOTAL_SIM_DURATION) {
+              simTime = TOTAL_SIM_DURATION;
+              simState = 'completed';
+              updateControlButtons();
+            }
+            currentFrameState = syncSimulationFrame(simTime);
+          }
+
+          const { fireIntensity, isSqueezing } = currentFrameState;
+
+          if (controls && desiredCameraPos && desiredTargetPos) {
+            camera.position.lerp(desiredCameraPos, 0.12);
+            controls.target.lerp(desiredTargetPos, 0.12);
+            if (camera.position.distanceTo(desiredCameraPos) < 0.02) {
+              desiredCameraPos = null;
+              desiredTargetPos = null;
+            }
+          }
+          if (controls) controls.update();
+
+          if (fireIntensity > 0.005) {
+            flameGroup.visible = true;
+            flameLayers.forEach((fl) => {
+              const waveY = 0.84 + Math.sin(elapsed * fl.speed + fl.phase) * 0.17;
+              const waveXZ = 0.91 + Math.cos(elapsed * (fl.speed * 0.78) + fl.phase) * 0.11;
+              const widthScale = Math.max(0.16, fireIntensity) * waveXZ;
+              fl.mesh.scale.set(widthScale, fireIntensity * waveY, widthScale);
+            });
+            firePointLight.intensity = fireIntensity * (1.8 + Math.sin(elapsed * 10.5) * 0.35);
+          } else {
+            flameGroup.visible = false;
+            firePointLight.intensity = 0;
+          }
+
+          const smokeFadeWindow = Math.max(0.001, TOTAL_SIM_DURATION - 13.4);
+          const residualSmoke = simTime >= 13.4
+            ? 0.42 * (1 - clamp01((simTime - 13.4) / smokeFadeWindow))
+            : 0;
+          const smokeStrength = Math.max(fireIntensity * 0.9, residualSmoke);
+          smokeMat.opacity = smokeStrength * 0.58;
+
+          const sPos = smokeGeo.attributes.position.array;
+          for (let i = 0; i < smokeCount; i++) {
+            const sp = smokeParticles[i];
+            sp.life += dt * 0.65;
+            if (sp.life > 1) {
+              sp.life = 0;
+              sPos[i * 3] = (Math.random() - 0.5) * 0.54;
+              sPos[i * 3 + 1] = 0.6;
+              sPos[i * 3 + 2] = (Math.random() - 0.5) * 0.54;
+            } else {
+              const plumeSpread = 0.0009 + sPos[i * 3 + 1] * 0.00035;
+              sPos[i * 3] += sp.vx + Math.sin(elapsed * 1.8 + i) * 0.002 + Math.sign(sPos[i * 3]) * plumeSpread;
+              sPos[i * 3 + 1] += sp.vy;
+              sPos[i * 3 + 2] += sp.vz + Math.cos(elapsed * 1.5 + i) * 0.0015 + Math.sign(sPos[i * 3 + 2]) * plumeSpread;
+            }
+          }
+          smokeGeo.attributes.position.needsUpdate = true;
+
+          if (isSqueezing) {
+            const pPos = powderGeo.attributes.position.array;
+            const forwardDir = new THREE.Vector3(1, 0, 0).applyQuaternion(nozzleGroup.quaternion);
+
+            for (let i = 0; i < powderCount; i++) {
+              const pp = powderParticles[i];
+              pp.life += dt * 2.1;
+              if (pp.life > 1) {
+                pp.life = 0;
+                pPos[i * 3] = nozzleTipLocal.x;
+                pPos[i * 3 + 1] = nozzleTipLocal.y;
+                pPos[i * 3 + 2] = nozzleTipLocal.z;
+              } else {
+                const coneSpread = 0.45 + pp.life * 1.65;
+                pPos[i * 3] += forwardDir.x * pp.speed * 1.85;
+                pPos[i * 3 + 1] += forwardDir.y * pp.speed * 1.75 + pp.spreadY * coneSpread;
+                pPos[i * 3 + 2] += forwardDir.z * pp.speed * 1.75 + pp.spreadZ * coneSpread;
+              }
+            }
+            powderGeo.attributes.position.needsUpdate = true;
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        onWindowResize();
+        animate();
+      }
+
+      /* ----------------------------------------------------------------------
+         4. SECTION 02: INTERACTIVE 3D ANATOMY EXPLORER WITH CALLOUT POINTERS
+         ---------------------------------------------------------------------- */
+      function initAnatomyExplorer3D() {
+        const viewport = document.getElementById('anatomy3dViewport');
+        const canvas = document.getElementById('anatomy3dCanvas');
+        if (!viewport || !canvas || typeof THREE === 'undefined') return;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xedf3f9);
+
+        const camera = new THREE.PerspectiveCamera(
+          36,
+          viewport.clientWidth / viewport.clientHeight,
+          0.1,
+          50
+        );
+        const DEFAULT_CAM = new THREE.Vector3(0.4, 0.65, 5.4);
+        const DEFAULT_TGT = new THREE.Vector3(0.05, 0.1, 0.0);
+        camera.position.copy(DEFAULT_CAM);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          powerPreference: 'high-performance',
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        let controls = null;
+        if (typeof THREE.OrbitControls === 'function') {
+          controls = new THREE.OrbitControls(camera, renderer.domElement);
+          controls.target.copy(DEFAULT_TGT);
+          controls.enableDamping = true;
+          controls.dampingFactor = 0.07;
+          controls.enablePan = false;
+          controls.minDistance = 2.6;
+          controls.maxDistance = 7.6;
+          controls.minPolarAngle = 0.2;
+          controls.maxPolarAngle = Math.PI * 0.48;
+          controls.update();
+        }
+
+        // Lights
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d9e8, 1.05));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        keyLight.position.set(3.5, 6, 4.5);
+        scene.add(keyLight);
+
+        // Floor Disc & Contact Shadow
+        const disc = new THREE.Mesh(
+          new THREE.CircleGeometry(2.1, 48),
+          new THREE.MeshStandardMaterial({ color: 0xdce5ee, roughness: 0.9 })
+        );
+        disc.rotation.x = -Math.PI / 2;
+        disc.position.y = -1.45;
+        scene.add(disc);
+
+        const shadowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.9, 1.9),
+          new THREE.MeshBasicMaterial({ map: createContactShadowTexture(), transparent: true, depthWrite: false })
+        );
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.y = -1.445;
+        scene.add(shadowPlane);
+
+        // APAR Anatomy Group
+        const model = new THREE.Group();
+        scene.add(model);
+
+        const cylMat = new THREE.MeshStandardMaterial({
+          color: 0xe30613,
+          metalness: 0.3,
+          roughness: 0.26,
+          transparent: true,
+          opacity: 1.0,
+        });
+
+        const lblMat = new THREE.MeshStandardMaterial({
+          map: createTankLabelTexture(),
+          metalness: 0.12,
+          roughness: 0.4,
+          transparent: true,
+          opacity: 1.0,
+        });
+
+        const metalMat = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.78,
+          roughness: 0.22,
+        });
+
+        const hoseMat = new THREE.MeshStandardMaterial({
+          color: 0x1e293b,
+          metalness: 0.1,
+          roughness: 0.75,
+        });
+
+        const pinMat = new THREE.MeshStandardMaterial({
+          color: 0xfacc15,
+          metalness: 0.55,
+          roughness: 0.25,
+          emissive: 0x000000,
+        });
+
+        // Tank Shell
+        const tankBody = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.64, 2.05, 44), cylMat);
+        tankBody.position.y = -0.32;
+        model.add(tankBody);
+
+        const tankDome = new THREE.Mesh(
+          new THREE.SphereGeometry(0.64, 44, 22, 0, Math.PI * 2, 0, Math.PI / 2),
+          cylMat
+        );
+        tankDome.position.y = 0.705;
+        model.add(tankDome);
+
+        const baseRing = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.67, 0.14, 44), hoseMat);
+        baseRing.position.y = -1.36;
+        model.add(baseRing);
+
+        // Part 6: Label
+        const labelMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.645, 0.645, 1.22, 44, 1, true),
+          lblMat
+        );
+        labelMesh.position.y = -0.32;
+        labelMesh.rotation.y = -Math.PI * 0.45;
+        model.add(labelMesh);
+
+        // Part 5: Internal Siphon Tube + Powder Bed
+        const internalBox = new THREE.Group();
+        internalBox.visible = false;
+
+        const siphonMat = new THREE.MeshStandardMaterial({
+          color: 0x326ba1,
+          metalness: 0.25,
+          roughness: 0.3,
+          emissive: 0x000000,
+        });
+        const siphonMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 2.28, 24), siphonMat);
+        siphonMesh.position.y = -0.08;
+        internalBox.add(siphonMesh);
+
+        const powderFill = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.56, 0.56, 1.25, 32),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.9, transparent: true, opacity: 0.88 })
+        );
+        powderFill.position.y = -0.66;
+        internalBox.add(powderFill);
+        model.add(internalBox);
+
+        // Part 2: Valve & Handles
+        const valveBlock = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.3, 0.28), metalMat);
+        valveBlock.position.y = 1.32;
+        model.add(valveBlock);
+
+        const handleMat = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.78,
+          roughness: 0.22,
+          emissive: 0x000000,
+        });
+        const lowerGrip = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.055, 0.13), handleMat);
+        lowerGrip.position.set(-0.38, 1.32, 0);
+        lowerGrip.rotation.z = -0.1;
+        model.add(lowerGrip);
+
+        const upperGrip = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.058, 0.135), handleMat);
+        upperGrip.position.set(-0.4, 1.54, 0);
+        upperGrip.rotation.z = -0.28;
+        model.add(upperGrip);
+
+        // Part 1: Safety Pin
+        const pinObj = new THREE.Group();
+        pinObj.position.set(0, 1.4, 0.1);
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.44, 16), pinMat);
+        shaft.rotation.z = Math.PI / 2;
+        pinObj.add(shaft);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.024, 16, 28), pinMat);
+        ring.position.set(-0.28, 0, 0);
+        pinObj.add(ring);
+        model.add(pinObj);
+
+        // Part 3: Manometer
+        const gaugeGrp = new THREE.Group();
+        gaugeGrp.position.set(0, 1.36, 0.18);
+        const gaugeRimMat = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.78,
+          roughness: 0.22,
+          emissive: 0x000000,
+        });
+        const gRim = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.08, 28), gaugeRimMat);
+        gRim.rotation.x = Math.PI / 2;
+        gaugeGrp.add(gRim);
+        const gDial = new THREE.Mesh(
+          new THREE.CircleGeometry(0.12, 28),
+          new THREE.MeshBasicMaterial({ map: createGaugeTexture() })
+        );
+        gDial.position.z = 0.042;
+        gaugeGrp.add(gDial);
+        model.add(gaugeGrp);
+
+        // Part 4: Hose & Nozzle
+        const hoseCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0.14, 1.34, 0.02),
+          new THREE.Vector3(0.75, 1.15, 0.08),
+          new THREE.Vector3(0.92, 0.2, 0.22),
+          new THREE.Vector3(0.84, -0.62, 0.26),
+        ]);
+        const activeHoseMat = new THREE.MeshStandardMaterial({
+          color: 0x1e293b,
+          metalness: 0.1,
+          roughness: 0.72,
+          emissive: 0x000000,
+        });
+        const hoseTube = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 32, 0.054, 12, false), activeHoseMat);
+        model.add(hoseTube);
+
+        const nozzleHorn = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.115, 0.38, 22), activeHoseMat);
+        nozzleHorn.position.set(0.84, -0.78, 0.26);
+        nozzleHorn.rotation.z = 0.12;
+        model.add(nozzleHorn);
+
+        // 3D Pointer Lines from Model Anchor to Callout Pin
+        const partSpecs = [
+          {
+            badge: 'KOMPONEN 01 · PENGUNCI KATUP',
+            location: 'Posisi: Leher Katup Atas',
+            title: 'Pin Pengaman (Safety Pin)',
+            desc: 'Pin logam bercincin yang mengunci tuas atas agar katup tidak tertekan secara tidak sengaja saat tabung dipindahkan. Pin ini wajib ditarik keluar terlebih dahulu pada tahap Pull.',
+            check: 'Pastikan pin terpasang lurus, cincin tidak bengkok, dan segel plastik pengikatnya masih utuh.',
+            anchor: new THREE.Vector3(-0.34, 1.4, 0.12),
+            camPos: new THREE.Vector3(-0.9, 1.65, 3.35),
+            camTgt: new THREE.Vector3(-0.15, 1.35, 0.0),
+            xray: false,
+            highlightMat: pinMat,
+          },
+          {
+            badge: 'KOMPONEN 02 · KONTROL PENYEMPROTAN',
+            location: 'Posisi: Bagian Paling Atas Tabung',
+            title: 'Tuas Penekan & Pegangan',
+            desc: 'Pegangan bawah berfungsi menopang beban tabung saat dijinjing. Tuas atas diremas penuh pada tahap Squeeze untuk membuka katup sehingga media pemadam menyembur keluar.',
+            check: 'Pastikan kedua gagang logam tidak berkarat, tidak bengkok, dan bebas dari benda yang mengganjal.',
+            anchor: new THREE.Vector3(-0.42, 1.54, 0.0),
+            camPos: new THREE.Vector3(-0.7, 1.85, 3.5),
+            camTgt: new THREE.Vector3(-0.2, 1.4, 0.0),
+            xray: false,
+            highlightMat: handleMat,
+          },
+          {
+            badge: 'KOMPONEN 03 · INDIKATOR TEKANAN',
+            location: 'Posisi: Depan Leher Katup',
+            title: 'Manometer (Penunjuk Tekanan)',
+            desc: 'Pengukur berbentuk lingkaran kecil yang menampilkan tekanan gas pendorong di dalam tabung. Tanpa tekanan gas yang cukup, media pemadam tidak dapat menyemprot.',
+            check: 'Periksa jarum indikator wajib berada tepat di area HIJAU. Jika bergeser ke merah (kurang/berlebih), tabung harus diservis.',
+            anchor: new THREE.Vector3(0.0, 1.36, 0.24),
+            camPos: new THREE.Vector3(0.25, 1.5, 3.15),
+            camTgt: new THREE.Vector3(0.0, 1.32, 0.0),
+            xray: false,
+            highlightMat: gaugeRimMat,
+          },
+          {
+            badge: 'KOMPONEN 04 · PENGARAH PANCARAN',
+            location: 'Posisi: Samping Badan Tabung',
+            title: 'Selang & Corong (Nozzle)',
+            desc: 'Selang karet fleksibel dengan ujung corong (nozzle) yang dipegang untuk mengarahkan semprotan media pemadam langsung ke pangkal api pada tahap Aim dan Sweep.',
+            check: 'Pastikan selang lentur, tidak retak atau getas, dan lubang corong nozzle tidak tersumbat kotoran.',
+            anchor: new THREE.Vector3(0.88, -0.35, 0.24),
+            camPos: new THREE.Vector3(1.65, -0.1, 3.9),
+            camTgt: new THREE.Vector3(0.45, -0.3, 0.0),
+            xray: false,
+            highlightMat: activeHoseMat,
+          },
+          {
+            badge: 'KOMPONEN 05 · SALURAN INTERNAL',
+            location: 'Posisi: Di Dalam Tabung (X-Ray)',
+            title: 'Pipa Celup (Siphon Tube)',
+            desc: 'Pipa vertikal di bagian dalam tabung yang memanjang hingga mendekati dasar. Pipa ini menjadi jalur naiknya serbuk atau cairan pemadam saat didorong tekanan gas dari atas.',
+            check: 'Diperiksa oleh teknisi saat pengisian ulang (refill) untuk memastikan pipa tidak tersumbat gumpalan serbuk.',
+            anchor: new THREE.Vector3(0.0, 0.05, 0.05),
+            camPos: new THREE.Vector3(0.5, 0.45, 4.4),
+            camTgt: new THREE.Vector3(0.0, -0.05, 0.0),
+            xray: true,
+            highlightMat: siphonMat,
+          },
+          {
+            badge: 'KOMPONEN 06 · IDENTITAS MEDIA & KELAS',
+            location: 'Posisi: Badan Tabung Utama',
+            title: 'Label Jenis & Kelas Kebakaran',
+            desc: 'Informasi cetak pada badan tabung yang memuat jenis isi pemadam (misalnya Powder ABC atau CO₂), simbol huruf kelas kebakaran (A, B, C, D), serta masa berlaku tabung.',
+            check: 'Pastikan tulisan terbaca jelas, tanggal kedaluwarsa masih berlaku, dan kode huruf sesuai risiko ruangan.',
+            anchor: new THREE.Vector3(0.0, -0.35, 0.65),
+            camPos: new THREE.Vector3(0.2, -0.15, 3.7),
+            camTgt: new THREE.Vector3(0.0, -0.32, 0.0),
+            xray: false,
+            highlightMat: null,
+          },
+        ];
+
+        // SVG Connector Line Overlay inside Anatomy Viewport
+        const svgOverlay = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgOverlay.setAttribute('class', 'absolute inset-0 w-full h-full pointer-events-none z-[4]');
+        viewport.appendChild(svgOverlay);
+
+        const connectorLines = partSpecs.map(() => {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('stroke', '#0F2A44');
+          line.setAttribute('stroke-width', '1.5');
+          line.setAttribute('stroke-dasharray', '3 3');
+          svgOverlay.appendChild(line);
+          return line;
+        });
+
+        let activePartIdx = 0;
+        let anatomyXray = false;
+        let targetCamPos = null;
+        let targetLookAt = null;
+
+        const pinEls = partSpecs.map((_, idx) => document.getElementById(`anaPin${idx}`));
+        const btnCards = document.querySelectorAll('.ana-part-btn');
+        const btnAnatomyXray = document.getElementById('btnAnatomyXray');
+
+        function setAnatomyXray(on) {
+          anatomyXray = on;
+          internalBox.visible = on;
+          cylMat.opacity = on ? 0.24 : 1.0;
+          lblMat.opacity = on ? 0.22 : 1.0;
+          if (btnAnatomyXray) {
+            btnAnatomyXray.textContent = on ? 'Tutup X-Ray' : 'Lihat Dalam Tabung';
+            btnAnatomyXray.classList.toggle('bg-brand-navy', on);
+            btnAnatomyXray.classList.toggle('text-white', on);
+            btnAnatomyXray.classList.toggle('bg-white/95', !on);
+            btnAnatomyXray.classList.toggle('text-brand-navy', !on);
+          }
+        }
+
+        function selectAnatomyPart(idx, moveCamera = true) {
+          activePartIdx = idx;
+          const spec = partSpecs[idx];
+          if (!spec) return;
+
+          // Reset emissive highlights
+          [pinMat, handleMat, gaugeRimMat, activeHoseMat, siphonMat].forEach((m) => {
+            m.emissive.setHex(0x000000);
+          });
+          if (spec.highlightMat) {
+            spec.highlightMat.emissive.setHex(0x3b1d1d);
+          }
+
+          // Auto toggle X-Ray when viewing Siphon Tube
+          setAnatomyXray(spec.xray);
+
+          // Update pins & selector cards
+          pinEls.forEach((p, i) => {
+            if (!p) return;
+            p.classList.toggle('is-active', i === idx);
+            connectorLines[i].setAttribute('stroke', i === idx ? '#E30613' : '#64748B');
+            connectorLines[i].setAttribute('stroke-width', i === idx ? '2' : '1.25');
+          });
+
+          btnCards.forEach((card, i) => {
+            const active = i === idx;
+            card.classList.toggle('border-2', active);
+            card.classList.toggle('border-brand-red', active);
+            card.classList.toggle('bg-brand-redSoft/45', active);
+            card.classList.toggle('border', !active);
+            card.classList.toggle('border-brand-hairline', !active);
+            card.classList.toggle('bg-white', !active);
+          });
+
+          // Update Detail Card
+          document.getElementById('anaBadge').textContent = spec.badge;
+          document.getElementById('anaLocation').textContent = spec.location;
+          document.getElementById('anaTitle').textContent = spec.title;
+          document.getElementById('anaDesc').textContent = spec.desc;
+          document.getElementById('anaCheckTip').textContent = spec.check;
+
+          if (moveCamera && controls) {
+            targetCamPos = spec.camPos.clone();
+            targetLookAt = spec.camTgt.clone();
+          }
+        }
+
+        pinEls.forEach((p) => {
+          if (!p) return;
+          p.addEventListener('click', () => selectAnatomyPart(Number(p.dataset.partIdx), true));
+        });
+
+        btnCards.forEach((card) => {
+          card.addEventListener('click', () => selectAnatomyPart(Number(card.dataset.partIdx), true));
+        });
+
+        if (btnAnatomyXray) {
+          btnAnatomyXray.addEventListener('click', () => setAnatomyXray(!anatomyXray));
+        }
+
+        document.getElementById('btnAnatomyReset').addEventListener('click', () => {
+          targetCamPos = DEFAULT_CAM.clone();
+          targetLookAt = DEFAULT_TGT.clone();
+        });
+
+        if (controls) {
+          controls.addEventListener('start', () => {
+            targetCamPos = null;
+            targetLookAt = null;
+          });
+        }
+
+        // Project 3D anchor points to 2D callout badges cleanly without overlapping model center
+        const pinOffsets = [
+          { dx: -52, dy: -16 }, // 1. Pin
+          { dx: -56, dy: -22 }, // 2. Tuas
+          { dx: 58, dy: -16 },  // 3. Manometer
+          { dx: 54, dy: 8 },    // 4. Selang
+          { dx: -56, dy: 6 },   // 5. Pipa Celup
+          { dx: 54, dy: 14 },   // 6. Label
+        ];
+
+        function updateCalloutPins() {
+          const w = viewport.clientWidth;
+          const h = viewport.clientHeight;
+          if (!w || !h) return;
+
+          partSpecs.forEach((spec, i) => {
+            const pinEl = pinEls[i];
+            if (!pinEl) return;
+
+            const v = spec.anchor.clone().project(camera);
+            const ax = (v.x * 0.5 + 0.5) * w;
+            const ay = (-v.y * 0.5 + 0.5) * h;
+
+            const off = pinOffsets[i];
+            const px = Math.max(46, Math.min(w - 46, ax + off.dx));
+            const py = Math.max(46, Math.min(h - 48, ay + off.dy));
+
+            pinEl.style.left = `${px}px`;
+            pinEl.style.top = `${py}px`;
+
+            connectorLines[i].setAttribute('x1', ax.toFixed(1));
+            connectorLines[i].setAttribute('y1', ay.toFixed(1));
+            connectorLines[i].setAttribute('x2', px.toFixed(1));
+            connectorLines[i].setAttribute('y2', py.toFixed(1));
+          });
+        }
+
+        function onAnatomyResize() {
+          if (!viewport.clientWidth || !viewport.clientHeight) return;
+          camera.aspect = viewport.clientWidth / viewport.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+          updateCalloutPins();
+        }
+        window.addEventListener('resize', onAnatomyResize);
+
+        let isAnatomyVisible = false;
+        const anatomyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isAnatomyVisible = entry.isIntersecting;
+            });
+          },
+          { threshold: 0.05 }
+        );
+        anatomyObserver.observe(viewport);
+
+        function animateAnatomy() {
+          requestAnimationFrame(animateAnatomy);
+          if (document.hidden || !isAnatomyVisible) return;
+
+          if (controls && targetCamPos && targetLookAt) {
+            camera.position.lerp(targetCamPos, 0.11);
+            controls.target.lerp(targetLookAt, 0.11);
+            if (camera.position.distanceTo(targetCamPos) < 0.02) {
+              targetCamPos = null;
+              targetLookAt = null;
+            }
+          }
+          if (controls) controls.update();
+
+          updateCalloutPins();
+          renderer.render(scene, camera);
+        }
+
+        selectAnatomyPart(0, false);
+        onAnatomyResize();
+        animateAnatomy();
+      }
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE SEGITIGA API & FIRE CLASS QUICK MATCHER
+         ---------------------------------------------------------------------- */
+      const triContent = {
+        heat: {
+          badge: 'MEMUTUS UNSUR PANAS (COOLING)',
+          heading: 'Menurunkan suhu benda hingga berada di bawah titik nyala.',
+          body: 'Media pemadam menyerap energi panas pada benda yang terbakar sehingga suhunya turun drastis dan proses penguapan gas mudah terbakar terhenti.',
+          example: '<strong>Contoh sehari-hari:</strong> Air atau busa (foam) mendinginkan bara kayu atau kertas pada kebakaran Kelas A hingga tidak lagi menyala.',
+          status: 'Api Padam · Unsur Panas Diputus ✓',
+        },
+        oxygen: {
+          badge: 'MENUTUP SUPLAI OKSIGEN (SMOTHERING)',
+          heading: 'Menyelimuti sumber api agar terpisah dari oksigen di udara.',
+          body: 'Api membutuhkan kadar oksigen yang cukup di udara untuk tetap menyala. Serbuk kimia kering, busa, atau gas CO₂ menutup permukaan api dan mendesak oksigen menjauh.',
+          example: '<strong>Contoh sehari-hari:</strong> Lapisan serbuk putih APAR menutupi permukaan benda yang terbakar seperti terlihat pada simulasi 3D di atas.',
+          status: 'Api Padam · Oksigen Tertutup ✓',
+        },
+        fuel: {
+          badge: 'MEMISAHKAN BAHAN BAKAR (STARVATION)',
+          heading: 'Menghentikan pasokan bahan mudah terbakar di sekitar titik api.',
+          body: 'Dengan menutup aliran gas atau menjauhkan benda mudah terbakar dari jangkauan api, reaksi pembakaran kehilangan bahan bakar dan padam bertahap.',
+          example: '<strong>Contoh sehari-hari:</strong> Menutup regulator tabung gas LPG atau menjauhkan tumpukan kertas kering dari area yang terkena percikan api.',
+          status: 'Api Padam · Bahan Bakar Dipisah ✓',
+        },
+      };
+
+      document.querySelectorAll('.tri-action-btn, .triangle-trigger').forEach((node) => {
+        node.addEventListener('click', () => {
+          const key = node.dataset.tri;
+          const info = triContent[key];
+          if (!info) return;
+
+          document.getElementById('triBadgeText').textContent = info.badge;
+          document.getElementById('triHeadingText').textContent = info.heading;
+          document.getElementById('triBodyText').textContent = info.body;
+          document.getElementById('triExampleText').innerHTML = info.example;
+
+          const statusBadge = document.getElementById('triangleStatusBadge');
+          statusBadge.textContent = info.status;
+          statusBadge.className = 'px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold';
+
+          document.getElementById('triangleCenterLabel').textContent = 'UNSUR API TERPUTUS ✓';
+          document.getElementById('trianglePolygon').setAttribute('fill', '#ECFDF5');
+          document.getElementById('trianglePolygon').setAttribute('stroke', '#15803D');
+
+          document.querySelectorAll('.tri-action-btn').forEach((btn) => {
+            const active = btn.dataset.tri === key;
+            btn.classList.toggle('bg-brand-navy', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('bg-white', !active);
+            btn.classList.toggle('text-brand-ink', !active);
+          });
+        });
+      });
+
+      // Fire Class Quick Quiz
+      const fireQuizData = {
+        A: {
+          badge: 'TERMASUK KEBAKARAN KELAS A (BENDA PADAT)',
+          advice: '<strong>Media yang direkomendasikan:</strong> Gunakan APAR berlabel huruf <strong>A</strong> seperti <em>Dry Chemical Powder</em> (Serbuk), <em>Foam</em> (Busa), atau <em>Water</em> (Air) untuk mendinginkan bara.',
+          warning: 'Pastikan bara kayu atau kertas benar-benar dingin agar tidak menyala kembali.',
+        },
+        B: {
+          badge: 'TERMASUK KEBAKARAN KELAS B (CAIRAN & GAS)',
+          advice: '<strong>Media yang direkomendasikan:</strong> Gunakan APAR berlabel huruf <strong>B</strong> seperti <em>Foam</em> (Busa), <em>Dry Chemical Powder</em> (Serbuk), atau <em>CO₂</em> untuk menutup uap bahan bakar.',
+          warning: 'Dilarang keras menyiram bensin atau minyak menyala dengan air karena api akan meluap.',
+        },
+        C: {
+          badge: 'TERMASUK KEBAKARAN KELAS C (INSTALASI LISTRIK)',
+          advice: '<strong>Media yang direkomendasikan:</strong> Gunakan APAR berlabel huruf <strong>C</strong> berbahan non-konduktif seperti <em>CO₂</em> atau <em>Dry Chemical Powder</em>, serta putuskan aliran listrik jika aman.',
+          warning: 'Dilarang memakai air atau busa basah karena dapat menghantarkan listrik ke tubuh.',
+        },
+        D: {
+          badge: 'TERMASUK KEBAKARAN KELAS D (LOGAM KHUSUS)',
+          advice: '<strong>Media yang direkomendasikan:</strong> Wajib menggunakan serbuk kimia kering khusus logam yang bertanda huruf <strong>D</strong> pada label tabung.',
+          warning: 'Jangan menggunakan air, busa, atau CO₂ biasa karena dapat bereaksi keras dengan logam panas.',
+        },
+      };
+
+      document.querySelectorAll('.fire-quiz-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const fc = btn.dataset.fclass;
+          const data = fireQuizData[fc];
+          if (!data) return;
+
+          document.querySelectorAll('.fire-quiz-btn').forEach((b) => {
+            const active = b.dataset.fclass === fc;
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-brand-navy', active);
+            b.classList.toggle('bg-brand-navyTint/60', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-brand-hairline', !active);
+            b.classList.toggle('bg-white', !active);
+          });
+
+          document.getElementById('fqClassBadge').textContent = data.badge;
+          document.getElementById('fqAdvice').innerHTML = data.advice;
+          document.getElementById('fqWarning').textContent = data.warning;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. PANDUAN 4 LANGKAH P.A.S.S.
+         ---------------------------------------------------------------------- */
+      const passGuideItems = [
+        {
+          letter: 'P',
+          badge: 'TAHAP 1 DARI 4 · PULL',
+          kicker: 'LANGKAH PERTAMA · MEMBUKA KUNCI KATUP',
+          titleHTML: '<span class="text-brand-red">P</span>ull — Tarik Pin Pengaman',
+          desc: 'Pegang tabung APAR dalam posisi tegak, lalu tarik <strong>pin pengaman</strong> pada leher katup hingga segel pengikatnya terlepas. Pastikan tangan Anda tidak meremas tuas atas saat mencabut pin agar pin tidak terjepit.',
+          action: 'Cabut pin pengunci dari leher katup',
+          avoid: 'Jangan meremas tuas saat menarik pin',
+          caption: 'Keterangan ilustrasi: Tarik pin pengaman pada leher katup hingga segel pengikatnya terputus sebelum menekan tuas.',
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/DES_offers_fire_extinguisher_training_(6399251).jpg?width=900',
+          fallback: 'https://placehold.co/800x500/0F2A44/FFFFFF?text=1.+PULL+-+TARIK+PIN',
+        },
+        {
+          letter: 'A',
+          badge: 'TAHAP 2 DARI 4 · AIM',
+          kicker: 'LANGKAH KEDUA · MEMBIDIK PANGKAL API',
+          titleHTML: '<span class="text-brand-red">A</span>im — Arahkan Nozzle ke Pangkal Api',
+          desc: 'Pegang ujung selang (<em>nozzle</em>) dengan mantap dan arahkan langsung ke <strong>pangkal atau dasar api</strong>, bukan ke puncak lidah api. Jaga jarak aman sesuai petunjuk label tabung serta pastikan pintu keluar berada di belakang Anda.',
+          action: 'Bidik dasar sumber api dari jarak aman',
+          avoid: 'Jangan mengarahkan ke ujung api bagian atas',
+          caption: 'Keterangan ilustrasi: Arahkan ujung selang tepat ke pangkal sumber api sambil menjaga jarak aman.',
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fire_extinguisher_training_(9311583046).jpg?width=900',
+          fallback: 'https://placehold.co/800x500/326BA1/FFFFFF?text=2.+AIM+-+ARAHKAN+NOZZLE',
+        },
+        {
+          letter: 'S',
+          badge: 'TAHAP 3 DARI 4 · SQUEEZE',
+          kicker: 'LANGKAH KETIGA · MENGELUARKAN MEDIA PEMADAM',
+          titleHTML: '<span class="text-brand-red">S</span>queeze — Tekan Tuas Katup Penuh',
+          desc: 'Remas tuas bagian atas dan pegangan bawah secara bersamaan dengan tekanan penuh dan stabil. Tindakan ini membuka katup sehingga tekanan gas mendorong media pemadam keluar menyembur ke pangkal api.',
+          action: 'Remas tuas katup secara penuh dan stabil',
+          avoid: 'Jangan menekan tuas ragu-ragu atau setengah',
+          caption: 'Keterangan ilustrasi: Tekan tuas katup secara penuh agar media pemadam menyembur maksimal.',
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fire_Extinguisher.JPG?width=900',
+          fallback: 'https://placehold.co/800x500/0F2A44/FFFFFF?text=3.+SQUEEZE+-+TEKAN+TUAS',
+        },
+        {
+          letter: 'S',
+          badge: 'TAHAP 4 DARI 4 · SWEEP',
+          kicker: 'LANGKAH KEEMPAT · MERATAKAN PENYEMPROTAN',
+          titleHTML: '<span class="text-brand-red">S</span>weep — Sapukan dari Sisi ke Sisi',
+          desc: 'Ayunkan ujung selang secara mendatar <strong>dari kiri ke kanan</strong> menyapu seluruh area pangkal api hingga padam tertutup media pemadam. Setelah api padam, mundurlah perlahan tanpa membelakangi bekas titik api.',
+          action: 'Sapukan mendatar di pangkal api hingga padam',
+          avoid: 'Jangan membelakangi area api saat mundur',
+          caption: 'Keterangan ilustrasi: Sapukan semprotan dari kiri ke kanan di dasar api sampai nyala api padam merata.',
+          img: 'https://commons.wikimedia.org/wiki/Special:FilePath/General_shipboard_firefighting_training_130128-N-XF988-089.jpg?width=900',
+          fallback: 'https://placehold.co/800x500/326BA1/FFFFFF?text=4.+SWEEP+-+SAPUKAN+API',
+        },
+      ];
+
+      let currentPassGuide = 0;
+      const passGuideTabs = document.querySelectorAll('.pass-guide-tab');
+      const btnPassPrev = document.getElementById('btnPassPrev');
+      const btnPassNext = document.getElementById('btnPassNext');
+      const passCompleteTag = document.getElementById('passCompleteTag');
+
+      function renderPassGuide(index) {
+        currentPassGuide = Math.max(0, Math.min(passGuideItems.length - 1, index));
+        const item = passGuideItems[currentPassGuide];
+        const isFirst = currentPassGuide === 0;
+        const isLast = currentPassGuide === passGuideItems.length - 1;
+
+        passGuideTabs.forEach((tab, idx) => {
+          const active = idx === currentPassGuide;
+          tab.classList.toggle('bg-brand-navy', active);
+          tab.classList.toggle('text-white', active);
+          tab.classList.toggle('bg-white', !active);
+          tab.classList.toggle('text-brand-ink', !active);
+          tab.classList.toggle('border', !active);
+          tab.classList.toggle('border-brand-hairline', !active);
+        });
+
+        btnPassPrev.disabled = isFirst;
+        if (isLast) {
+          btnPassNext.classList.add('hidden');
+          passCompleteTag.classList.remove('hidden');
+        } else {
+          btnPassNext.classList.remove('hidden');
+          passCompleteTag.classList.add('hidden');
+        }
+
+        const mediaEl = document.getElementById('passGuideMedia');
+        const copyEl = document.getElementById('passGuideCopy');
+        mediaEl.classList.remove('pass-fade-media');
+        copyEl.classList.remove('pass-fade-copy');
+        void mediaEl.offsetWidth;
+        mediaEl.classList.add('pass-fade-media');
+        copyEl.classList.add('pass-fade-copy');
+
+        const imgEl = document.getElementById('passGuideImg');
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = item.fallback;
+        };
+        imgEl.src = item.img;
+        imgEl.alt = item.badge;
+
+        document.getElementById('passGuideLetter').textContent = item.letter;
+        document.getElementById('passGuideBadge').textContent = item.badge;
+        document.getElementById('passGuideCaption').innerHTML = `<em>${item.caption.split(':')[0]}:</em>${item.caption.slice(item.caption.indexOf(':') + 1)}`;
+        document.getElementById('passGuideKicker').textContent = item.kicker;
+        document.getElementById('passGuideTitle').innerHTML = item.titleHTML;
+        document.getElementById('passGuideDesc').innerHTML = item.desc;
+        document.getElementById('passGuideAction').textContent = item.action;
+        document.getElementById('passGuideAvoid').textContent = item.avoid;
+      }
+
+      passGuideTabs.forEach((tab) => {
+        tab.addEventListener('click', () => renderPassGuide(Number(tab.dataset.passIdx)));
+      });
+
+      btnPassPrev.addEventListener('click', () => {
+        if (currentPassGuide > 0) renderPassGuide(currentPassGuide - 1);
+      });
+
+      btnPassNext.addEventListener('click', () => {
+        if (currentPassGuide < passGuideItems.length - 1) renderPassGuide(currentPassGuide + 1);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. COPY EMERGENCY NUMBER
+         ---------------------------------------------------------------------- */
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fallback below
+          }
+        }
+        const temp = document.createElement('input');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      document.querySelectorAll('.copy-emergency-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const num = btn.dataset.copyNum;
+          if (!num) return;
+          const copied = await copyTextSafe(num);
+          showToast(copied ? `Nomor darurat ${num} berhasil disalin.` : `Nomor darurat: ${num}`);
+        });
+      });
+
+      // Initialize on Window Load
+      window.addEventListener('load', () => {
+        initHeroSimulation3D();
+        initAnatomyExplorer3D();
+        renderPassGuide(0);
+      });
+    })();
+  </script>
+</body>
+</html>
